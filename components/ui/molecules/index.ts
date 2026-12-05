@@ -1,17 +1,7 @@
 export { SettingsGroup } from "./settings-group";
 export type { SettingsGroupProps } from "./settings-group";
-export { Stat } from "./stat";
-export type { StatProps } from "./stat";
 export { EmptyState } from "./empty-state";
 export type { EmptyStateProps } from "./empty-state";
-export { ErrorState } from "./error-state";
-export type { ErrorStateProps } from "./error-state";
-export { ConfirmInline } from "./confirm-inline";
-export type { ConfirmInlineProps } from "./confirm-inline";
-export { FileDropTarget } from "./file-drop-target";
-export type { FileDropTargetProps } from "./file-drop-target";
-export { LikelihoodScale } from "./likelihood-scale";
-export type { LikelihoodScaleProps } from "./likelihood-scale";
 export { DataTable, type DataTableColumn, type DataTableProps } from "./data-table";
 export { Page, PageHeader } from "./page-header";
 export type { PageProps, PageHeaderProps } from "./page-header";

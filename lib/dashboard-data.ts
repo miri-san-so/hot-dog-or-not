@@ -139,7 +139,12 @@ export function isMockMode(): boolean {
     if (typeof window === "undefined") {
       return false;
     }
-    const value = new URLSearchParams(window.location?.search ?? "").get(DASHBOARD_MOCK_PARAM);
+    // The name and value are matched without regard to case, so ?mockdata=true and ?MockData=TRUE work too.
+    const wantedName = DASHBOARD_MOCK_PARAM.toLowerCase();
+    const entry = Array.from(new URLSearchParams(window.location?.search ?? "").entries()).find(
+      ([name]) => name?.toLowerCase() === wantedName,
+    );
+    const value = entry?.[1]?.toLowerCase() ?? null;
     if (value === "true") {
       window.sessionStorage?.setItem(DASHBOARD_MOCK_STORAGE_KEY, "true");
       return true;

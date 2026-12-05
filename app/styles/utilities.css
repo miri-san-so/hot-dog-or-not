@@ -1,0 +1,30 @@
+/*
+ * Utilities: single-purpose helpers that must beat component rules.
+ *
+ * This file is imported LAST among the layered stylesheets on purpose. The bundler emits imported
+ * files before the entry file's own rules, so the "@layer a, b, c;" statement in globals.css ends
+ * up after the first layer blocks and cannot set the order. Layer priority is therefore decided by
+ * the order in which each layer first appears: tokens, base, atoms, molecules, organisms, and
+ * finally utilities, here. Keep the imports in globals.css in that order.
+ */
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fine-pointer-only {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .fine-pointer-only {
+      display: inline;
+    }
+  }
+}

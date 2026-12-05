@@ -1,0 +1,40 @@
+/*
+ * PhotoFrame molecule (components/ui/molecules/photo-frame.tsx): the loading look of a photo. A
+ * skeleton covers the positioned parent until the image has loaded, then the image fades in. A
+ * cached image ("ready") and a broken one ("failed") have no fade.
+ */
+
+@layer molecules {
+  .photo-frame__skeleton {
+    position: absolute;
+    inset: 0;
+    --skeleton-radius: var(--photo-frame-radius, 0);
+    border-radius: var(--photo-frame-radius, 0);
+    overflow: hidden;
+  }
+
+  /* The photo tiles of the batch dialog round their images. */
+  .photo-tile {
+    --photo-frame-radius: var(--photo-tile-radius);
+  }
+
+  [data-photo-status="loading"],
+  [data-photo-status="failed"] {
+    opacity: 0;
+  }
+
+  [data-photo-status="loaded"] {
+    opacity: 1;
+    transition: opacity var(--duration-140) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-photo-status="loaded"] {
+      transition: none;
+    }
+  }
+
+  :root[data-motion="reduce"] [data-photo-status="loaded"] {
+    transition: none;
+  }
+}

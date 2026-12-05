@@ -1,0 +1,18 @@
+/* Panel atom (components/ui/atoms/panel.tsx): the bordered surface used by .photo, .answer and lists. */
+
+@layer atoms {
+  .panel {
+    border: var(--border-width) solid var(--panel-line);
+    border-radius: var(--panel-radius);
+    background: var(--panel-bg);
+    overflow: hidden;
+  }
+
+  .panel--padded {
+    padding: var(--panel-padding);
+  }
+
+  .panel--sunken {
+    background: var(--surface-sunken);
+  }
+}

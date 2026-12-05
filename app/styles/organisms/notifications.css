@@ -1,0 +1,196 @@
+/*
+ * Notifications (components/organisms/shell/notifications-button.tsx): the bell in the brand row
+ * and the popover panel of recent toasts. The panel is a native popover in the top layer, so the
+ * sidebar's scrolling does not clip it. It is positioned with fixed coordinates set from script
+ * (top and left, measured from the bell); the top bar variant gets its sides from here instead.
+ * The panel sits visually on the page, not on the dark sidebar, so it re-points the sidebar's
+ * control tokens back to the page ones.
+ */
+
+@layer organisms {
+  :root {
+    /* The page focus colour, kept where the sidebar's own --focus cannot hide it. */
+    --focus-page: var(--focus);
+  }
+
+  /* Bell and unread dot */
+
+  .notifications__icon {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+  }
+
+  .notifications__icon .icon {
+    width: 100%;
+    height: 100%;
+  }
+
+  .notifications__dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--spacing-3);
+    height: var(--spacing-3);
+    border-radius: var(--radius-circle);
+    background: var(--accent);
+  }
+
+  /* Panel */
+
+  .notifications__panel {
+    --notifications-width: 22rem;
+    --notifications-max-height: 70vh;
+    --focus: var(--focus-page);
+    --button-ink: var(--ink);
+    --button-bg-hover: var(--surface-sunken);
+
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: min(var(--notifications-width), calc(100vw - var(--spacing-16)));
+    max-height: var(--notifications-max-height);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--elevation-toast);
+    font-size: var(--type-body-size);
+    font-weight: var(--weight-regular);
+    line-height: var(--type-body-leading);
+    letter-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+    opacity: 0;
+    transform: scale(0.97);
+    transform-origin: top left;
+    /* Leaving is a little quicker than arriving. */
+    transition:
+      opacity var(--press) var(--ease-out),
+      transform var(--press) var(--ease-out),
+      display var(--press) allow-discrete,
+      overlay var(--press) allow-discrete;
+  }
+
+  .notifications__panel:popover-open {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--duration-160) var(--ease-out),
+      transform var(--duration-160) var(--ease-out),
+      display var(--duration-160) allow-discrete,
+      overlay var(--duration-160) allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+
+  /* Under the mobile top bar: full width minus the side margins. */
+  .notifications__panel[data-placement="topbar"] {
+    inset-inline: var(--spacing-8);
+    width: auto;
+    transform-origin: top right;
+  }
+
+  .notifications__header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    min-height: var(--spacing-24);
+    padding: var(--spacing-4) var(--spacing-8);
+  }
+
+  .notifications__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--type-lead-size);
+    font-weight: var(--type-heading-weight);
+    letter-spacing: var(--type-subtitle-tracking);
+    line-height: var(--type-heading-leading);
+  }
+
+  /* The label's right edge lines up with the panel padding, not the button's own padding. */
+  .notifications__header .button {
+    margin-inline-end: calc(var(--button-padding-inline-small) * -1);
+  }
+
+  .notifications__empty {
+    margin: 0;
+    padding: var(--spacing-16) var(--spacing-8);
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .notifications__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0 0 var(--spacing-4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+  }
+
+  .notifications__item {
+    display: grid;
+    gap: var(--spacing-2);
+    padding: var(--spacing-6) var(--spacing-8);
+  }
+
+  .notifications__item + .notifications__item {
+    border-top: var(--border-width) solid var(--line-subtle);
+  }
+
+  .notifications__message {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .notifications__item[data-read="false"] .notifications__message {
+    font-weight: var(--weight-medium);
+  }
+
+  .notifications__meta {
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+  }
+
+  /* Reduced motion: keep the fade, drop the scale. */
+  @media (prefers-reduced-motion: reduce) {
+    .notifications__panel {
+      transform: none;
+    }
+
+    .notifications__panel:popover-open {
+      @starting-style {
+        transform: none;
+      }
+    }
+  }
+
+  :root[data-motion="reduce"] {
+    .notifications__panel {
+      transform: none;
+    }
+
+    .notifications__panel:popover-open {
+      @starting-style {
+        transform: none;
+      }
+    }
+  }
+}

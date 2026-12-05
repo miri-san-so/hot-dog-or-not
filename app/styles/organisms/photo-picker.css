@@ -1,0 +1,101 @@
+/*
+ * Photo picker (components/organisms/checker/photo-picker.tsx): drop frame, hint, actions, notices.
+ */
+
+@layer organisms {
+  :root {
+    --photo-frame-ratio: 4 / 3;
+    --photo-hint-max-width: 22rem;
+    --photo-note-basis: 14rem;
+  }
+
+  .photo {
+    display: flex;
+    flex-direction: column;
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .photo[data-dragging] {
+    border-color: var(--ink);
+    outline: var(--border-width-strong) solid var(--ink);
+    outline-offset: calc(var(--border-width-strong) * -1);
+  }
+
+  .photo__frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: var(--photo-frame-ratio);
+    background: var(--surface-sunken);
+    border-bottom: var(--border-width) solid var(--line);
+  }
+
+  .photo__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .photo__hint {
+    max-width: var(--photo-hint-max-width);
+    padding: var(--spacing-12);
+    color: var(--ink-muted);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .photo__hint p + p {
+    margin-top: var(--spacing-2);
+  }
+
+  .photo__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-6) var(--spacing-8);
+    padding: var(--spacing-8);
+  }
+
+  .photo__actions .button {
+    flex: 1 1 100%;
+  }
+
+  .photo__note {
+    flex: 1 1 var(--photo-note-basis);
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+    line-height: var(--type-small-leading);
+  }
+
+  .photo__offline {
+    flex: 1 1 100%;
+    font-size: var(--type-small-size);
+    font-weight: var(--type-strong-weight);
+    line-height: var(--type-small-leading);
+  }
+
+  /* Always rendered so it works as a live region; takes no space while empty. */
+  .photo__notices {
+    display: grid;
+    gap: var(--spacing-3);
+    padding: 0 var(--spacing-8);
+  }
+
+  .photo__notices:not(:empty) {
+    padding-bottom: var(--spacing-8);
+  }
+
+  .photo__notice {
+    font-size: var(--type-small-size);
+    font-weight: var(--type-strong-weight);
+    line-height: var(--type-small-leading);
+  }
+
+  @media (min-width: 40rem) {
+    .photo__actions .button {
+      flex: none;
+    }
+  }
+}

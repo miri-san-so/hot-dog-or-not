@@ -1,0 +1,90 @@
+/*
+ * Shared shell of the native modal dialogs on Home: the export dialog
+ * (components/organisms/home/export-dialog.tsx) and the batch dialog
+ * (components/organisms/home/batch-dialog.tsx). Padding sits on .dialog__body, so a click on the
+ * dialog box itself only ever means a click on the backdrop.
+ */
+
+@layer organisms {
+  .dialog {
+    width: min(var(--dialog-width), calc(100% - var(--spacing-16)));
+    max-width: none;
+    padding: 0;
+    /* The toast host and the hidden live region sit inside the dialog; the body scrolls, not the box. */
+    overflow: hidden;
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--dialog-radius);
+    background: var(--surface);
+    color: var(--ink);
+    /*
+     * Text properties are reset because a dialog is mounted wherever its opener lives, such as a
+     * right-aligned, clickable table cell, and a modal in the top layer still inherits from there.
+     */
+    font-size: var(--type-body-size);
+    font-weight: var(--weight-regular);
+    font-style: normal;
+    font-variant-numeric: normal;
+    line-height: var(--type-body-leading);
+    letter-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+    cursor: auto;
+    box-shadow: var(--dialog-elevation);
+    transition:
+      opacity var(--duration-fade) var(--ease-out),
+      transform var(--duration-fade) var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  /* Room for a grid of photos. */
+  .dialog--wide {
+    width: min(var(--dialog-width-wide), calc(100% - var(--spacing-16)));
+  }
+
+  .dialog::backdrop {
+    background: var(--scrim);
+  }
+
+  .dialog__body {
+    max-height: calc(100dvh - var(--spacing-16));
+    padding: var(--spacing-12);
+    overflow-y: auto;
+  }
+
+  .dialog__title {
+    /* h3 is not in the base reset, so its default margins are cleared here. */
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--type-lead-size);
+    font-weight: var(--type-heading-weight);
+    letter-spacing: var(--type-subtitle-tracking);
+    line-height: var(--type-heading-leading);
+    overflow-wrap: break-word;
+  }
+
+  /* Reduced motion: keep the fade, drop the scale. */
+  @media (prefers-reduced-motion: reduce) {
+    .dialog {
+      transition-property: opacity;
+
+      @starting-style {
+        transform: none;
+      }
+    }
+  }
+
+  :root[data-motion="reduce"] {
+    .dialog {
+      transition-property: opacity;
+
+      @starting-style {
+        transform: none;
+      }
+    }
+  }
+}

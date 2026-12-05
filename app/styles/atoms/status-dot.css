@@ -1,0 +1,38 @@
+/*
+ * StatusDot atom (components/ui/atoms/status-dot.tsx): a coloured marker that always sits next to
+ * its text label, so the state never depends on colour alone.
+ */
+
+@layer atoms {
+  .status-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    min-width: 0;
+  }
+
+  .status-dot__marker {
+    flex: none;
+    width: var(--status-dot-size);
+    height: var(--status-dot-size);
+    border-radius: var(--radius-circle);
+    background: var(--status-neutral);
+  }
+
+  .status-dot[data-tone="positive"] .status-dot__marker {
+    background: var(--status-positive);
+  }
+
+  .status-dot[data-tone="negative"] .status-dot__marker {
+    background: var(--status-negative);
+  }
+
+  .status-dot[data-tone="pending"] .status-dot__marker {
+    border: var(--border-width-strong) solid var(--status-neutral);
+    background: var(--status-pending);
+  }
+
+  .status-dot__label {
+    overflow-wrap: anywhere;
+  }
+}

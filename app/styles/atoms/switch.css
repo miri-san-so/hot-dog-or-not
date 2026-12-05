@@ -1,0 +1,65 @@
+/* Switch atom (components/ui/atoms/switch.tsx). Reduced motion drops the thumb slide and track fade. */
+
+@layer atoms {
+  .switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-8);
+    min-height: var(--switch-row-height);
+    padding-block: var(--spacing-4);
+    border-bottom: var(--border-width) solid var(--line);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .switch input {
+    flex: none;
+    appearance: none;
+    position: relative;
+    width: var(--switch-width);
+    height: var(--switch-height);
+    margin: 0;
+    border: var(--border-width) solid var(--switch-line);
+    border-radius: var(--radius-full);
+    background: var(--switch-track);
+    cursor: pointer;
+    transition: background-color var(--duration-toggle) var(--ease-out);
+  }
+
+  .switch input::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: var(--switch-thumb-inset);
+    width: var(--switch-thumb-size);
+    height: var(--switch-thumb-size);
+    border-radius: var(--radius-circle);
+    background: var(--switch-thumb);
+    transform: translateY(-50%);
+    transition: transform var(--duration-toggle) var(--ease-out);
+  }
+
+  .switch input:checked {
+    border-color: var(--switch-track-on);
+    background: var(--switch-track-on);
+  }
+
+  .switch input:checked::before {
+    background: var(--switch-thumb-on);
+    transform: translate(var(--switch-thumb-travel), -50%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch input::before {
+      transition-duration: 0ms;
+    }
+  }
+
+  :root[data-motion="reduce"] .switch input::before {
+    transition-duration: 0ms;
+  }
+}

@@ -1,0 +1,139 @@
+/*
+ * Button and IconButton atoms (components/ui/atoms/button.tsx, icon-button.tsx).
+ * Contextual sizing (for example `.topbar > .button`) lives with the organism that places it.
+ */
+
+@layer atoms {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--button-gap);
+    min-height: var(--button-height);
+    padding: 0 var(--button-padding-inline);
+    border: var(--button-border-width) solid var(--button-line);
+    border-radius: var(--button-radius);
+    background: var(--button-bg);
+    color: var(--button-ink);
+    font: inherit;
+    font-weight: var(--button-font-weight);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    transition:
+      transform var(--press) var(--ease-out),
+      background-color var(--press) var(--ease-out);
+  }
+
+  .button:active {
+    transform: scale(var(--press-scale));
+  }
+
+  .button--primary {
+    border-color: var(--button-primary-line);
+    background: var(--button-primary-bg);
+    color: var(--button-primary-ink);
+  }
+
+  .button--danger {
+    border-color: var(--button-danger-line);
+    background: var(--button-danger-bg);
+    color: var(--button-danger-ink);
+  }
+
+  .button--quiet {
+    border-color: transparent;
+    background: var(--button-quiet-bg);
+  }
+
+  .button--small {
+    min-height: var(--button-height-small);
+    padding-inline: var(--button-padding-inline-small);
+  }
+
+  /*
+   * Disabled and loading use aria-disabled, not the disabled attribute, so the button stays
+   * focusable and announced; the click handler is suppressed in the component instead.
+   */
+  .button[aria-disabled="true"] {
+    border-color: var(--button-disabled-line);
+    color: var(--button-disabled-ink);
+    cursor: not-allowed;
+  }
+
+  .button--primary[aria-disabled="true"],
+  .button--danger[aria-disabled="true"] {
+    background: var(--button-bg);
+  }
+
+  .button[aria-disabled="true"]:active {
+    transform: none;
+  }
+
+  .button__spinner {
+    flex: none;
+  }
+
+  .icon-button {
+    width: var(--icon-button-size);
+    min-width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    padding: 0;
+  }
+
+  .icon-button__glyph {
+    display: grid;
+    place-items: center;
+    width: var(--icon-button-glyph-size);
+    height: var(--icon-button-glyph-size);
+  }
+
+  .icon-button__glyph > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover {
+      background: var(--button-bg-hover);
+    }
+
+    .button--primary:hover {
+      background: color-mix(in srgb, var(--button-primary-bg) 86%, var(--bg));
+    }
+
+    .button--danger:hover {
+      background: color-mix(in srgb, var(--button-danger-bg) 86%, var(--ink));
+    }
+
+    .button[aria-disabled="true"]:hover {
+      background: var(--button-bg);
+    }
+
+    .button--primary[aria-disabled="true"]:hover,
+    .button--danger[aria-disabled="true"]:hover {
+      background: var(--button-bg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button,
+    .button:active {
+      transition-duration: 0ms;
+    }
+
+    .button:active {
+      transform: none;
+    }
+  }
+
+  :root[data-motion="reduce"] .button,
+  :root[data-motion="reduce"] .button:active {
+    transition-duration: 0ms;
+  }
+
+  :root[data-motion="reduce"] .button:active {
+    transform: none;
+  }
+}

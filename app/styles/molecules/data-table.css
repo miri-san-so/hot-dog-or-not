@@ -1,0 +1,191 @@
+/* DataTable molecule (components/ui/molecules/data-table.tsx): scrollable table with optional stacked mobile layout. */
+
+@layer molecules {
+  :root {
+    --data-table-cell-padding-block: var(--table-row-padding-block);
+    --data-table-cell-padding-inline: var(--table-cell-padding-inline);
+    --data-table-label-gap: var(--spacing-1);
+    --data-table-edge-padding: var(--spacing-6);
+    --data-table-bleed: var(--data-table-edge-padding);
+  }
+
+  .data-table {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    max-width: 100%;
+  }
+
+  .data-table:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: var(--radius-control);
+  }
+
+  .data-table__table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    color: var(--ink);
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-leading);
+  }
+
+  .data-table__head {
+    padding: var(--data-table-cell-padding-block) var(--data-table-cell-padding-inline);
+    border-bottom: var(--border-width) solid var(--table-head-line);
+    color: var(--table-header-ink);
+    font-size: var(--table-header-size);
+    line-height: var(--type-small-leading);
+    font-weight: var(--table-header-weight);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  /*
+   * The first and last cells keep an inner edge, so a hovered row has room around its text. The
+   * scroll container is pulled out by the same amount, which leaves the text on the page's left and right
+   * text lines. A table that sets its own edges turns the pull off with --data-table-bleed: 0.
+   */
+  .data-table {
+    max-width: calc(100% + var(--data-table-bleed) * 2);
+    margin-inline: calc(var(--data-table-bleed) * -1);
+  }
+
+  .data-table__head:first-child,
+  .data-table__cell:first-child {
+    padding-inline-start: var(--data-table-edge-padding);
+  }
+
+  .data-table__head:last-child,
+  .data-table__cell:last-child {
+    padding-inline-end: var(--data-table-edge-padding);
+  }
+
+  /* Rounded ends on the hover background. */
+  .data-table__cell:first-child {
+    border-start-start-radius: var(--radius-control);
+    border-end-start-radius: var(--radius-control);
+  }
+
+  .data-table__cell:last-child {
+    border-start-end-radius: var(--radius-control);
+    border-end-end-radius: var(--radius-control);
+  }
+
+  .data-table__cell,
+  .data-table__empty {
+    padding: var(--data-table-cell-padding-block) var(--data-table-cell-padding-inline);
+    border-bottom: var(--border-width) solid var(--table-line);
+    vertical-align: middle;
+  }
+
+  .data-table__empty {
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .data-table__row:last-child > .data-table__cell,
+  .data-table__row:last-child > .data-table__empty {
+    border-bottom: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .data-table__row:hover > .data-table__cell {
+      background: var(--table-row-hover-bg);
+    }
+  }
+
+  /* Rows that open something: the whole row is clickable, the first cell holds the real button. */
+  .data-table__row[data-clickable] {
+    cursor: pointer;
+  }
+
+  .data-table__row-action {
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .data-table__row-action:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* Placeholder rows: one line of real text height per cell, so the row is as tall as a real one. */
+  .data-table__skeleton {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    min-block-size: 1lh;
+  }
+
+  .data-table__skeleton-dot {
+    flex: none;
+    inline-size: var(--status-dot-size);
+  }
+
+  .data-table__skeleton-text {
+    max-inline-size: 100%;
+  }
+
+  .data-table__row[data-skeleton] {
+    pointer-events: none;
+  }
+
+  /* Numbers: tabular figures, right-aligned. */
+  .data-table [data-numeric] {
+    font-variant-numeric: var(--type-numeric);
+    text-align: end;
+  }
+
+  .data-table [data-align="end"] {
+    text-align: end;
+  }
+
+  @media (max-width: 39.99rem) {
+    .data-table[data-stacked] thead {
+      display: none;
+    }
+
+    .data-table[data-stacked] .data-table__table,
+    .data-table[data-stacked] tbody,
+    .data-table[data-stacked] .data-table__row,
+    .data-table[data-stacked] .data-table__cell,
+    .data-table[data-stacked] .data-table__empty {
+      display: block;
+    }
+
+    .data-table[data-stacked] .data-table__row {
+      padding-block: var(--data-table-cell-padding-block);
+      border-bottom: var(--border-width) solid var(--line);
+    }
+
+    .data-table[data-stacked] .data-table__row:last-child {
+      border-bottom: none;
+    }
+
+    .data-table[data-stacked] .data-table__cell,
+    .data-table[data-stacked] .data-table__empty {
+      padding-block: var(--data-table-label-gap);
+      border-bottom: none;
+    }
+
+    .data-table[data-stacked] td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--ink-muted);
+      font-size: var(--table-header-size);
+      font-weight: var(--table-header-weight);
+    }
+
+    .data-table[data-stacked] [data-numeric] {
+      text-align: start;
+    }
+  }
+}

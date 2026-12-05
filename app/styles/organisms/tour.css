@@ -1,0 +1,156 @@
+/*
+ * Guided tour (components/organisms/tour/*): the "Take tour" button in the sidebar, and the
+ * spotlight and card rendered into <body> while the tour runs. The card sits on a light or dark
+ * surface, outside .sidebar, so it does not inherit the sidebar's dark control tokens. The
+ * spotlight and card jump when the page scrolls or resizes and only move (transform, size) while
+ * the tour goes from one step to the next (data-moving).
+ */
+
+@layer organisms {
+  /* "Take tour" in the sidebar: a nav link that is a button. */
+  .nav__link--button {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  /* Overlay root: swallows nothing itself, the blocker and card opt back in. */
+  .tour {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    pointer-events: none;
+  }
+
+  /* Clicks on the dimmed page do nothing and do not end the tour. */
+  .tour__blocker {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+  }
+
+  /* The cut-out: its huge shadow dims everything else. The target itself is not touched. */
+  .tour__spotlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: var(--tour-spotlight-radius);
+    /*
+     * A white ring and a faint white tint mark the target even on the black sidebar, where the
+     * dimming alone cannot be seen. On the light page the tint is invisible and the ring is quiet.
+     */
+    background: var(--sidebar-active-bg);
+    box-shadow:
+      0 0 0 var(--border-width-strong) var(--sidebar-ink),
+      0 0 0 100vmax var(--scrim);
+    pointer-events: none;
+    transition: opacity var(--duration-fade) var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .tour__card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    gap: var(--spacing-6);
+    width: min(var(--tour-card-width), calc(100vw - var(--spacing-16)));
+    padding: var(--spacing-8);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--elevation-toast);
+    font-size: var(--type-body-size);
+    font-weight: var(--weight-regular);
+    line-height: var(--type-body-leading);
+    pointer-events: auto;
+    opacity: 0;
+    transition: opacity var(--duration-fade) var(--ease-out);
+  }
+
+  /* Hidden until the first measurement, so it never shows at the corner. */
+  .tour__card[data-ready] {
+    opacity: 1;
+  }
+
+  /* Going from one step to the next: the cut-out and the card travel there. */
+  .tour[data-moving] .tour__spotlight {
+    transition:
+      opacity var(--duration-fade) var(--ease-out),
+      transform var(--duration-sheet) var(--ease-move),
+      width var(--duration-sheet) var(--ease-move),
+      height var(--duration-sheet) var(--ease-move);
+  }
+
+  .tour[data-moving] .tour__card {
+    transition:
+      opacity var(--duration-fade) var(--ease-out),
+      transform var(--duration-sheet) var(--ease-move);
+  }
+
+  .tour__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+  }
+
+  .tour__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--type-lead-size);
+    font-weight: var(--type-heading-weight);
+    letter-spacing: var(--type-subtitle-tracking);
+    line-height: var(--type-heading-leading);
+    overflow-wrap: break-word;
+  }
+
+  .tour__count {
+    margin: 0;
+    flex: none;
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .tour__body {
+    margin: 0;
+  }
+
+  .tour__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+  }
+
+  .tour__steps {
+    display: flex;
+    gap: var(--spacing-4);
+    margin-inline-start: auto;
+  }
+
+  /* Reduced motion: no movement, a fade at most. */
+  @media (prefers-reduced-motion: reduce) {
+    .tour[data-moving] .tour__spotlight,
+    .tour[data-moving] .tour__card {
+      transition-property: opacity;
+    }
+  }
+
+  :root[data-motion="reduce"] {
+    .tour[data-moving] .tour__spotlight,
+    .tour[data-moving] .tour__card {
+      transition-property: opacity;
+    }
+  }
+}

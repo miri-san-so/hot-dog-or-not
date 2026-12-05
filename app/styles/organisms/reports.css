@@ -1,0 +1,24 @@
+/*
+ * Reports page (components/organisms/reports): monthly totals in the DataTable molecule.
+ * Numbers are tabular and right-aligned by the table; actions sit at the end of each row.
+ */
+
+@layer organisms {
+  .reports__actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--spacing-4);
+  }
+
+  /* Skeleton cells sit at the end of their column, like the numbers and the button they stand in for. */
+  .reports__skeleton-cell {
+    margin-inline-start: auto;
+  }
+
+  @media (max-width: 39.99rem) {
+    .reports__table[data-stacked] [data-numeric] > .reports__skeleton-cell {
+      margin-inline-start: 0;
+    }
+  }
+}

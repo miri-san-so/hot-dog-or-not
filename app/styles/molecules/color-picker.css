@@ -1,0 +1,286 @@
+/*
+ * Colour picker molecule (components/ui/molecules/color-picker.tsx): a button showing the colour
+ * and its hex, and a native popover with a saturation and brightness area, a hue slider, a hex
+ * field and preset swatches. The popover is position: fixed; color-picker.tsx sets its top and
+ * left and the data-side and data-align attributes that pick the transform origin, and the
+ * --picker-hue custom property (0 to 360) that the gradients and the hue thumb read.
+ * Look and motion follow date-picker.css. The gradients are the one place raw colour functions
+ * are used.
+ */
+
+@layer molecules {
+  :root {
+    --color-picker-swatch-size: var(--spacing-10);
+    --color-picker-area-width: 14rem;
+    --color-picker-area-height: 9rem;
+    --color-picker-thumb-size: var(--spacing-8);
+    --color-picker-track-height: var(--spacing-6);
+    --color-picker-preset-size: var(--spacing-10);
+  }
+
+  /* Trigger: the swatch and the hex inside one bordered box. */
+
+  .color-picker__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    min-height: var(--control-height);
+    padding-inline: var(--spacing-4) var(--spacing-6);
+    border: var(--border-width) solid var(--input-line);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--control-font-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    transition:
+      transform var(--press) var(--ease-out),
+      border-color var(--press) var(--ease-standard);
+  }
+
+  .color-picker__trigger:active {
+    transform: scale(var(--press-scale));
+  }
+
+  .color-picker__swatch {
+    flex: none;
+    width: var(--color-picker-swatch-size);
+    height: var(--color-picker-swatch-size);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-circle);
+  }
+
+  .color-picker__hex {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--type-numeric-tracking);
+  }
+
+  /* Popover */
+
+  .color-picker__popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: max-content;
+    max-width: calc(100vw - var(--spacing-16));
+    padding: var(--spacing-6);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--elevation-toast);
+    overflow: visible;
+    transform-origin: top right;
+    opacity: 0;
+    transform: scale(0.97);
+    transition:
+      opacity var(--duration-160) var(--ease-out),
+      transform var(--duration-160) var(--ease-out),
+      display var(--duration-160) allow-discrete,
+      overlay var(--duration-160) allow-discrete;
+  }
+
+  .color-picker__popover:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .color-picker__popover[data-side="bottom"][data-align="start"] {
+    transform-origin: top left;
+  }
+
+  .color-picker__popover[data-side="top"][data-align="end"] {
+    transform-origin: bottom right;
+  }
+
+  .color-picker__popover[data-side="top"][data-align="start"] {
+    transform-origin: bottom left;
+  }
+
+  @starting-style {
+    .color-picker__popover:popover-open {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+
+  /* Saturation and brightness area: the hue from white (left) to full colour (right), then black from the bottom. */
+
+  .color-picker__area {
+    position: relative;
+    width: var(--color-picker-area-width);
+    height: var(--color-picker-area-height);
+    border-radius: var(--radius-control);
+    background:
+      linear-gradient(to top, #000, transparent),
+      linear-gradient(to right, #fff, hsl(var(--picker-hue) 100% 50%));
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .color-picker__area:has(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* Thumbs follow the pointer directly: no transition. */
+  .color-picker__thumb {
+    position: absolute;
+    width: var(--color-picker-thumb-size);
+    height: var(--color-picker-thumb-size);
+    border: var(--border-thick) solid var(--neutral-0);
+    border-radius: var(--radius-circle);
+    box-shadow:
+      0 0 0 var(--hairline) var(--black-alpha-50),
+      inset 0 0 0 var(--hairline) var(--black-alpha-25);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  /* Hue slider: a real range input with the rainbow as its track. */
+
+  .color-picker__hue {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: var(--color-picker-thumb-size);
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .color-picker__hue::-webkit-slider-runnable-track {
+    height: var(--color-picker-track-height);
+    border-radius: var(--radius-full);
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  }
+
+  .color-picker__hue::-moz-range-track {
+    height: var(--color-picker-track-height);
+    border-radius: var(--radius-full);
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  }
+
+  .color-picker__hue::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: var(--color-picker-thumb-size);
+    height: var(--color-picker-thumb-size);
+    margin-top: calc((var(--color-picker-track-height) - var(--color-picker-thumb-size)) / 2);
+    border: var(--border-thick) solid var(--neutral-0);
+    border-radius: var(--radius-circle);
+    background: hsl(var(--picker-hue) 100% 50%);
+    box-shadow:
+      0 0 0 var(--hairline) var(--black-alpha-50),
+      inset 0 0 0 var(--hairline) var(--black-alpha-25);
+  }
+
+  .color-picker__hue::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--color-picker-thumb-size);
+    height: var(--color-picker-thumb-size);
+    border: var(--border-thick) solid var(--neutral-0);
+    border-radius: var(--radius-circle);
+    background: hsl(var(--picker-hue) 100% 50%);
+    box-shadow:
+      0 0 0 var(--hairline) var(--black-alpha-50),
+      inset 0 0 0 var(--hairline) var(--black-alpha-25);
+  }
+
+  /* Hex field */
+
+  .color-picker__hex-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+
+  .color-picker__hex-label {
+    color: var(--type-label-ink);
+    font-size: var(--type-label-size);
+    font-weight: var(--type-label-weight);
+  }
+
+  .color-picker__hex-input {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--type-numeric-tracking);
+  }
+
+  /* Presets */
+
+  .color-picker__presets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    width: var(--color-picker-area-width);
+  }
+
+  .color-picker__preset {
+    flex: none;
+    width: var(--color-picker-preset-size);
+    height: var(--color-picker-preset-size);
+    padding: 0;
+    border: var(--border-width) solid var(--line-strong);
+    border-radius: var(--radius-circle);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform var(--press) var(--ease-out);
+  }
+
+  .color-picker__preset:active {
+    transform: scale(var(--press-scale));
+  }
+
+  .color-picker__preset[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 var(--border-thick) var(--surface),
+      0 0 0 calc(var(--border-thick) * 2) var(--ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .color-picker__trigger:hover {
+      border-color: var(--line-strong);
+    }
+  }
+
+  /* Reduced motion keeps the fade only. */
+  @media (prefers-reduced-motion: reduce) {
+    .color-picker__trigger,
+    .color-picker__preset {
+      transition-duration: 0ms;
+    }
+
+    .color-picker__popover,
+    .color-picker__popover:popover-open {
+      transform: none;
+    }
+
+    @starting-style {
+      .color-picker__popover:popover-open {
+        transform: none;
+      }
+    }
+  }
+
+  :root[data-motion="reduce"] .color-picker__trigger,
+  :root[data-motion="reduce"] .color-picker__preset {
+    transition-duration: 0ms;
+  }
+
+  :root[data-motion="reduce"] .color-picker__popover,
+  :root[data-motion="reduce"] .color-picker__popover:popover-open {
+    transform: none;
+  }
+}

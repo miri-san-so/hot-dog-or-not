@@ -1,0 +1,304 @@
+/*
+ * Semantic tokens: what a value means, per theme and setting.
+ *
+ * Fed by primitives.css and by the brand tokens. Components read these (or component tokens
+ * in components.css, which default to these), never primitives.
+ *
+ * Themes switch through attributes set on <html> by lib/display-preferences.ts:
+ *   data-theme="light|dark"   data-text="small|large"
+ *   data-contrast="more"      data-motion="reduce"
+ * Every size is in rem so the text size setting scales the whole interface.
+ *
+ * Re-skinning (white label)
+ *
+ * Colour and type come from two layers. Components only ever read the semantic layer.
+ *
+ *   Brand tokens (change these)        Semantic tokens (read by components)
+ *   --brand-accent                 ->  --accent         logo mark, "Hot dog" verdict
+ *   --brand-on-accent              ->  --on-accent      text and lines on --accent
+ *   --brand-negative               ->  --negative       "Not hot dog" verdict
+ *   --brand-on-negative            ->  --on-negative    text on --negative
+ *   --brand-font-display           ->  --font-heading   headings and the product name
+ *   --brand-font-interface         ->  --font-body      everything else
+ *
+ * To re-skin a deployment, set accent and negative in lib/brand.ts. app/layout.tsx writes them
+ * to <html> as inline --brand-* properties (lib/brand-color.ts), with the on-colours worked out
+ * to meet 4.5:1 contrast, so they win over the fallback values below. Display settings can
+ * override the accent per browser the same way (the boot script in lib/brand-store.ts). The
+ * typeface is swapped in app/layout.tsx (next/font), which feeds --font-noto-sans, mapped to
+ * --font-display and --font-interface in primitives.css. The fallbacks below mirror
+ * lib/brand.ts and only apply if the inline properties are missing.
+ *
+ * Neutral tokens (--bg, --surface, --ink, --line and so on) belong to the light, dark and
+ * higher contrast themes and are not part of the brand.
+ */
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* Brand fallbacks. Inline styles on <html> override these. */
+    --brand-accent: var(--violet-600);
+    --brand-on-accent: var(--neutral-0);
+    --brand-negative: var(--red-600);
+    --brand-on-negative: var(--neutral-0);
+    --brand-font-display: var(--font-display);
+    --brand-font-interface: var(--font-interface);
+
+    /* Brand roles. */
+    --accent: var(--brand-accent);
+    --on-accent: var(--brand-on-accent);
+    --negative: var(--brand-negative);
+    --on-negative: var(--brand-on-negative);
+
+    /* Font roles. */
+    --font-heading: var(--brand-font-display), var(--brand-font-interface), sans-serif;
+    --font-body: var(--brand-font-interface), system-ui, sans-serif;
+
+    /* Surfaces, ink and lines (light theme). */
+    --bg: var(--neutral-0);
+    --surface: var(--neutral-0);
+    --surface-sunken: var(--neutral-150);
+    --ink: var(--neutral-900);
+    --ink-muted: var(--neutral-600);
+    --line: var(--neutral-200);
+    --line-subtle: var(--neutral-150);
+    --line-strong: var(--neutral-300);
+    --focus: var(--blue-700);
+
+    /* Inverse: text on an --ink fill (primary button, selected segment, switch thumb). */
+    --on-ink: var(--bg);
+
+    /* Overlays and elevation. */
+    --scrim: var(--black-alpha-50);
+    --elevation-dialog: 0 var(--space-12) 4rem var(--black-alpha-25);
+    --elevation-toast: 0 var(--space-4) var(--space-12) var(--black-alpha-12);
+
+    /* Shape. */
+    /* 6px on controls, 10px on cards and panels; the large radius only on the main panel. */
+    --radius-control: var(--radius-sm);
+    --radius-panel: var(--radius-card);
+    --radius-thumb: var(--radius-sm);
+    --border-width: var(--border-thin);
+
+    /* Focus ring. */
+    --focus-ring-width: var(--border-heavy);
+    --focus-ring-offset: var(--border-thick);
+
+    /* Controls. 2.75rem is the minimum touch target. */
+    --control-height: var(--space-22);
+    --control-height-fine: var(--space-18);
+    --control-padding-inline: var(--space-8);
+    --control-font-size: var(--text-xs);
+
+    /*
+     * Spacing. Components read these, never --space-*. They mirror the primitive steps today
+     * (the number is eighths of a rem) and are the seam for a future compact density.
+     */
+    --spacing-0: var(--space-0);
+    --spacing-1: var(--space-1);
+    --spacing-1-5: var(--space-1-5);
+    --spacing-2: var(--space-2);
+    --spacing-3: var(--space-3);
+    --spacing-4: var(--space-4);
+    --spacing-5: var(--space-5);
+    --spacing-6: var(--space-6);
+    --spacing-7: var(--space-7);
+    --spacing-8: var(--space-8);
+    --spacing-10: var(--space-10);
+    --spacing-12: var(--space-12);
+    --spacing-14: var(--space-14);
+    --spacing-16: var(--space-16);
+    --spacing-20: var(--space-20);
+    --spacing-24: var(--space-24);
+    --spacing-28: var(--space-28);
+
+    /* Extra shapes and lines. */
+    --radius-full: var(--radius-pill);
+    --radius-circle: var(--radius-round);
+    --border-width-strong: var(--border-thick);
+    --hairline: var(--border-thin);
+    --opacity-disabled: 0.55;
+    --opacity-faint: 0.25;
+
+    /*
+     * Sidebar. Stays dark in every theme, so it has its own ink and controls. The main panel
+     * (--bg) sits on it with a gap, so the dark frame shows around the page.
+     */
+    --sidebar-bg: var(--neutral-1000);
+    --sidebar-ink: var(--neutral-0);
+    --sidebar-ink-muted: var(--white-alpha-75);
+    --sidebar-ink-faint: var(--white-alpha-52);
+    --sidebar-active-bg: var(--white-alpha-12);
+    --sidebar-control-bg: var(--white-alpha-12);
+    --sidebar-header-bg: var(--neutral-860);
+    --sidebar-line: var(--white-alpha-12);
+    --sidebar-focus: var(--blue-300);
+
+    /* Data. One blue for charts; colour is reserved for state and data. */
+    --chart-bar: var(--blue-500);
+    --chart-bar-muted: var(--line);
+    --chart-axis-ink: var(--ink-muted);
+    --chart-bar-corner: var(--space-1);
+
+    /* Status (verdict state next to a text label). */
+    --status-positive: var(--green-600);
+    --status-negative: var(--negative);
+    --status-neutral: var(--ink-muted);
+    --status-pending: var(--line-strong);
+
+    /* Layout. */
+    --gutter: var(--space-8);
+    --shell-max-width: 68rem;
+
+    /* Type roles. */
+    --type-body-size: var(--text-xs);
+    --type-body-leading: var(--leading-body);
+    --type-small-size: var(--text-2xs);
+    --type-small-leading: var(--leading-compact);
+    --type-strong-weight: var(--weight-semibold);
+    --type-heading-weight: var(--weight-semibold);
+    --type-heading-leading: var(--leading-heading);
+
+    --type-caption-size: var(--text-2xs);
+    --type-brand-size: var(--text-md-plus);
+    --type-lead-size: var(--text-md);
+    --type-control-leading: var(--leading-snug);
+    --type-numeric-tracking: var(--tracking-wide);
+
+    /* Card titles, muted labels (table headers, field captions) and numbers. */
+    --type-card-title-size: var(--text-md);
+    --type-card-title-weight: var(--weight-semibold);
+    --type-label-size: var(--text-3xs);
+    --type-label-weight: var(--weight-medium);
+    --type-label-ink: var(--ink-muted);
+    --type-numeric: tabular-nums;
+
+    --type-display-size: var(--text-display-lg);
+    --type-display-weight: var(--weight-semibold);
+    --type-display-leading: var(--leading-tight);
+    --type-display-tracking: var(--tracking-tight);
+
+    --type-page-title-size: var(--text-lg-plus);
+    --type-page-title-weight: var(--weight-semibold);
+    --type-page-title-leading: var(--leading-snug);
+    --type-page-title-tracking: var(--tracking-snug);
+
+    --type-title-size: var(--text-lg-plus);
+    --type-title-tracking: var(--tracking-snug);
+    --type-subtitle-size: var(--text-md);
+    --type-subtitle-tracking: var(--tracking-snug);
+
+    /* Motion. Reduced motion zeroes distances and press scale; fades remain. */
+    --ease-out: var(--ease-out-quint);
+    --ease-move: var(--ease-in-out-strong);
+    --press: var(--duration-140);
+    --duration-toggle: var(--duration-160);
+    --duration-fade: var(--duration-200);
+    --duration-enter: var(--duration-240);
+    --duration-sheet: var(--duration-260);
+    --duration-pulse: var(--duration-1600);
+    --duration-spin: var(--duration-900);
+    --duration-loop: var(--duration-1100);
+    --ease-loop: var(--ease-linear);
+    --ease-pulse: var(--ease-in-out);
+    --press-scale: var(--scale-press);
+    --press-scale-small: var(--scale-press-small);
+    --enter-distance: var(--space-4);
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: var(--neutral-925);
+    --surface: var(--neutral-850);
+    --surface-sunken: var(--neutral-950);
+    --ink: var(--neutral-100);
+    --ink-muted: var(--neutral-400);
+    --line: var(--neutral-800);
+    --line-subtle: var(--neutral-800);
+    --line-strong: var(--neutral-650);
+    --focus: var(--blue-300);
+    --chart-bar: var(--blue-400);
+    --status-positive: var(--green-400);
+  }
+
+  /*
+   * Higher contrast keeps the brand accent (its text colour already meets 4.5:1) but overrides
+   * the semantic negative in the light theme with a darker red so its white text reaches 7:1.
+   * This replaces a custom --brand-negative on purpose, for legibility.
+   */
+
+  :root[data-contrast="more"] {
+    --bg: var(--neutral-0);
+    --surface: var(--neutral-0);
+    --surface-sunken: var(--neutral-0);
+    --ink: var(--neutral-1000);
+    --ink-muted: var(--neutral-1000);
+    --line: var(--neutral-1000);
+    --line-subtle: var(--neutral-1000);
+    --line-strong: var(--neutral-1000);
+    --focus: var(--blue-800);
+    --negative: var(--red-800);
+    --on-negative: var(--neutral-0);
+    --border-width: var(--border-thick);
+  }
+
+  :root[data-contrast="more"] {
+    --sidebar-ink-muted: var(--neutral-0);
+    --sidebar-line: var(--neutral-0);
+  }
+
+  :root[data-contrast="more"][data-theme="dark"] {
+    --bg: var(--neutral-1000);
+    --surface: var(--neutral-1000);
+    --surface-sunken: var(--neutral-1000);
+    --ink: var(--neutral-0);
+    --ink-muted: var(--neutral-0);
+    --line: var(--neutral-0);
+    --line-subtle: var(--neutral-0);
+    --line-strong: var(--neutral-0);
+    --focus: var(--yellow-300);
+  }
+
+  /*
+   * Text size steps scale the root font size, and with it every rem. Body text is 0.875rem:
+   * 14px at the standard size, 12px at small and 16px at large.
+   */
+  :root[data-text="small"] {
+    font-size: 85.714%;
+  }
+
+  :root[data-text="large"] {
+    font-size: 114.286%;
+  }
+
+  /* Reduced motion, from the device or from display settings. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --press-scale: 1;
+      --press-scale-small: 1;
+      --enter-distance: 0;
+    }
+  }
+
+  :root[data-motion="reduce"] {
+    --press-scale: 1;
+    --press-scale-small: 1;
+    --enter-distance: 0;
+  }
+
+  /* Fine pointers get denser controls; touch keeps the 2.75rem target. */
+  @media (pointer: fine) {
+    :root {
+      --control-height: var(--control-height-fine);
+    }
+  }
+
+  /* 40rem (--bp-sm). */
+  @media (min-width: 40rem) {
+    :root {
+      --gutter: var(--space-16);
+    }
+  }
+}

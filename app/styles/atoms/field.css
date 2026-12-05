@@ -1,0 +1,111 @@
+/*
+ * Field atoms: TextField, TextArea and Select (components/ui/atoms/text-field.tsx,
+ * text-area.tsx, select.tsx) plus the label, hint, error and character count.
+ */
+
+@layer atoms {
+  .field {
+    display: grid;
+    gap: var(--field-gap);
+    min-width: 0;
+  }
+
+  .field__label {
+    font-weight: var(--type-strong-weight);
+    overflow-wrap: break-word;
+  }
+
+  .field legend {
+    margin-bottom: var(--spacing-4);
+  }
+
+  .field__input {
+    width: 100%;
+    min-height: var(--input-height);
+    padding: 0 var(--input-padding-inline);
+    border: var(--border-width) solid var(--input-line);
+    border-radius: var(--input-radius);
+    background: var(--input-bg);
+    color: var(--input-ink);
+    font: inherit;
+    font-size: var(--input-font-size);
+  }
+
+  .field__input,
+  .field__textarea,
+  .field__select {
+    transition: border-color var(--press) var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .field__input:hover,
+    .field__textarea:hover,
+    .field__select:hover {
+      border-color: var(--input-line-hover);
+    }
+  }
+
+  .field__input::placeholder {
+    color: var(--input-placeholder);
+    opacity: 1;
+  }
+
+  .field__hint {
+    color: var(--field-hint-ink);
+    font-size: var(--type-small-size);
+    line-height: var(--type-small-leading);
+  }
+
+  .field__error {
+    padding-left: var(--spacing-6);
+    border-left: var(--field-error-stripe) solid var(--field-error-line);
+    font-weight: var(--type-strong-weight);
+    line-height: var(--type-small-leading);
+  }
+
+  .field__error:empty {
+    display: none;
+  }
+
+  .field__textarea,
+  .field__select {
+    width: 100%;
+    min-height: var(--input-height);
+    padding: var(--input-padding-block) var(--input-padding-inline);
+    border: var(--border-width) solid var(--input-line);
+    border-radius: var(--input-radius);
+    background: var(--input-bg);
+    color: var(--input-ink);
+    font: inherit;
+    font-size: var(--input-font-size);
+  }
+
+  .field__textarea {
+    min-height: calc(var(--input-height) * 2.5);
+    line-height: var(--type-body-leading);
+    resize: vertical;
+  }
+
+  .field__textarea::placeholder {
+    color: var(--input-placeholder);
+    opacity: 1;
+  }
+
+  .field__select {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .field__count {
+    justify-self: end;
+    color: var(--field-hint-ink);
+    font-size: var(--type-small-size);
+    line-height: var(--type-small-leading);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .field__count[data-over="true"] {
+    color: var(--ink);
+    font-weight: var(--type-strong-weight);
+  }
+}

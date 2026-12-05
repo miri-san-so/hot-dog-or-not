@@ -1,0 +1,227 @@
+/*
+ * Results (styles components/organisms/results/*.tsx): feedback, thumbs, feedback form, the bar
+ * chart and the checker slot wrappers. Semantic and component tokens only.
+ */
+
+@layer organisms {
+  :root {
+    --results-comment-min-height: 5.5rem;
+    --bars-height: 8rem;
+    --bars-bar-max-width: 2rem;
+    --sr-only-size: 0.0625rem;
+  }
+
+  .feedback {
+    display: grid;
+    gap: var(--spacing-6);
+    min-width: 0;
+  }
+
+  .feedback__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-4) var(--spacing-8);
+  }
+
+  .feedback__question {
+    font-weight: var(--type-strong-weight);
+    overflow-wrap: break-word;
+  }
+
+  .feedback__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+  }
+
+  .feedback__status {
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+  }
+
+  .thumb {
+    gap: var(--spacing-4);
+    min-width: var(--control-height);
+    padding: 0 var(--spacing-7);
+  }
+
+  .feedback[data-variant="row"] .thumb {
+    width: var(--control-height);
+    padding: 0;
+  }
+
+  .thumb[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .thumb__icon {
+    flex: none;
+  }
+
+  .thumb__icon[data-down] {
+    transform: rotate(180deg);
+  }
+
+  .feedback-form {
+    display: grid;
+    gap: var(--spacing-8);
+    min-width: 0;
+    padding: var(--spacing-8);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+  }
+
+  .feedback-form__group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .feedback-form__comment {
+    min-height: var(--results-comment-min-height);
+    padding: var(--spacing-5) var(--spacing-6);
+    font-size: var(--type-body-size);
+    line-height: var(--type-small-leading);
+    resize: vertical;
+  }
+
+  .feedback-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+  }
+
+  .bars {
+    display: grid;
+    gap: var(--spacing-3);
+    min-width: 0;
+    margin: 0;
+  }
+
+  .bars__plot {
+    display: flex;
+    align-items: stretch;
+    gap: var(--spacing-2);
+    height: var(--bars-height);
+    padding-top: var(--spacing-14);
+    border-bottom: var(--border-width) solid var(--line-strong);
+  }
+
+  .bars__column {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .bars__bar {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: var(--bars-bar-max-width);
+    border-radius: var(--spacing-2) var(--spacing-2) 0 0;
+    background: var(--ink-muted);
+  }
+
+  .bars__column[data-latest] .bars__bar {
+    background: var(--ink);
+  }
+
+  .bars__bar[data-zero] {
+    height: 0;
+  }
+
+  /* Placeholder column while loading: a skeleton block as wide as a bar, sitting on the baseline. */
+  .bars__skeleton {
+    width: 100%;
+    max-width: var(--bars-bar-max-width);
+    border-radius: var(--spacing-2) var(--spacing-2) 0 0;
+  }
+
+  /* Placeholder labels keep the line height of the text they stand in for. */
+  .bars__label[data-skeleton] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 1lh;
+  }
+
+  .bars__axis[data-skeleton] {
+    align-items: center;
+    min-block-size: 1lh;
+  }
+
+  .bars__value {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    padding-bottom: var(--spacing-2);
+    font-weight: var(--type-strong-weight);
+    font-variant-numeric: var(--type-numeric);
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  .bars__axis {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--spacing-8);
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .thumb[aria-pressed="true"]:hover {
+      background: color-mix(in srgb, var(--ink) 86%, var(--bg));
+    }
+  }
+
+  /* The only movement is the shared .button press, already handled for reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .thumb:active {
+      transform: none;
+    }
+  }
+
+  :root[data-motion="reduce"] {
+    .thumb:active {
+      transform: none;
+    }
+  }
+
+  /* Feedback inside result rows stays compact; the question and labels remain for screen readers. */
+  .earlier__slot .feedback__question,
+  .earlier__slot .thumb__label {
+    position: absolute;
+    width: var(--sr-only-size);
+    height: var(--sr-only-size);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .earlier__slot .thumb {
+    width: var(--control-height);
+    padding: 0;
+  }
+
+  .earlier__row:has(.feedback-form) {
+    flex-wrap: wrap;
+  }
+
+  .earlier__slot:has(.feedback-form) {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .earlier__slot .feedback__bar {
+    justify-content: flex-end;
+  }
+}

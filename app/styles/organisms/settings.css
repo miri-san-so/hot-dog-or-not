@@ -1,0 +1,104 @@
+/*
+ * Settings page (components/organisms/settings/settings-panel.tsx): titled cards in two columns
+ * (one under 56rem). Inside a card a row has its label on the left and its control on the right
+ * when the card is wide enough, and stacks when it is not. Rows are separated by space, not lines.
+ * The card is a size container, so the switch happens by the card's own width, not the viewport's.
+ */
+
+@layer organisms {
+  :root {
+    --settings-control-width: 22rem;
+    --settings-card-row-breakpoint: 30rem;
+  }
+
+  .settings-page {
+    display: grid;
+    gap: var(--page-gap);
+  }
+
+  @media (min-width: 56rem) {
+    .settings-page {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .settings-column {
+    display: grid;
+    gap: var(--page-gap);
+    align-content: start;
+    min-width: 0;
+  }
+
+  /* Side by side the columns are as tall as the taller one, so the last card of each ends on the same line. */
+  @media (min-width: 56rem) {
+    .settings-column {
+      grid-template-rows: auto 1fr;
+    }
+  }
+
+  .settings-card {
+    display: grid;
+    gap: var(--spacing-8);
+    align-content: start;
+    container-type: inline-size;
+  }
+
+  .settings-card__title {
+    /* h3 is not in the base reset, so its default margins are cleared here. */
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--type-lead-size);
+    font-weight: var(--type-heading-weight);
+    letter-spacing: var(--type-subtitle-tracking);
+    line-height: var(--type-heading-leading);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .settings-card__rows {
+    display: grid;
+    gap: var(--spacing-8);
+  }
+
+  .settings-card__rows--switches {
+    gap: var(--spacing-2);
+  }
+
+  /* Switch rows: the whole row stays the touch target; the atom's own rule is not needed here. */
+  .settings-card .switch {
+    border-bottom: 0;
+  }
+
+  /* Status text on the left, its action on the right; wraps when the card is narrow. */
+  .settings-row--split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4) var(--spacing-8);
+  }
+
+  .settings__group,
+  .settings-row:not(.settings-row--split) {
+    display: grid;
+    gap: var(--spacing-4);
+    align-items: center;
+  }
+
+  .settings__legend {
+    font-weight: var(--weight-medium);
+    overflow-wrap: break-word;
+  }
+
+  .settings-row__text {
+    margin: 0;
+  }
+
+  @container (min-width: 30rem) {
+    .settings__group {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--settings-control-width));
+      column-gap: var(--spacing-8);
+    }
+
+  }
+}

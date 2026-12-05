@@ -1,0 +1,451 @@
+/*
+ * App shell (components/organisms/shell/*): dark frame, sidebar (brand, nav, user), collapsed
+ * rail, mobile top bar and drawer, the main page panel, and the brand mark (components/organisms/branding/brand-mark.tsx). Mobile first: below 56rem a top bar
+ * and a drawer; from 56rem the sidebar.
+ */
+
+@layer organisms {
+  :root {
+    --brand-mark-size: 1.125rem;
+    --avatar-size: 1.125rem;
+  }
+
+  /* Frame */
+
+  .app-frame {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 100svh;
+    background: var(--sidebar-bg);
+  }
+
+  /*
+   * The area the browser shows when a scroll overshoots the page (rubber-banding on macOS and
+   * iOS) is painted with the root background, not the frame's. From 56rem the dark frame
+   * surrounds the content panel on every side, so the root matches it and an overscroll shows
+   * more frame instead of a light band. Below 56rem the panel reaches the bottom edge, so the
+   * root keeps the page background from base.css.
+   */
+  @media (min-width: 56rem) {
+    html {
+      background: var(--sidebar-bg);
+    }
+  }
+
+  .app-main {
+    min-width: 0;
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: var(--app-panel-radius-small) var(--app-panel-radius-small) 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0rem);
+  }
+
+  :root[data-theme="dark"] .app-main {
+    box-shadow: inset 0 0 0 var(--border-width) var(--line);
+  }
+
+  /* Dark surfaces: the sidebar, top bar and drawer re-point control tokens at sidebar tokens. */
+
+  .sidebar,
+  .app-topbar,
+  .drawer {
+    --focus: var(--sidebar-focus);
+    --button-ink: var(--sidebar-ink);
+    --button-bg-hover: var(--sidebar-active-bg);
+    --input-bg: var(--sidebar-control-bg);
+    --input-ink: var(--sidebar-ink);
+    --input-line: var(--sidebar-line);
+    --input-line-hover: var(--sidebar-line);
+    --input-radius: var(--sidebar-control-radius);
+    --segmented-bg: var(--sidebar-control-bg);
+    --segmented-radius: var(--sidebar-control-radius);
+    --segmented-gap: var(--spacing-4);
+    --segmented-option-height: var(--sidebar-control-height);
+    --segmented-option-ink: var(--sidebar-ink);
+    --segmented-selected-bg: var(--sidebar-ink);
+    --segmented-selected-ink: var(--sidebar-bg);
+
+    color: var(--sidebar-ink);
+    background: var(--sidebar-bg);
+  }
+
+  /* Brand mark */
+
+  .topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    min-width: 0;
+  }
+
+  /* Fixed box so a custom logo of any shape swaps in without shifting the header. */
+  .topbar__mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--brand-mark-size);
+    height: var(--brand-mark-size);
+    overflow: hidden;
+  }
+
+  .topbar__logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .topbar__name {
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-heading);
+    font-weight: var(--type-heading-weight);
+    font-size: var(--sidebar-brand-font-size);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--type-heading-leading);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Mobile top bar */
+
+  .app-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-8);
+    padding: calc(var(--spacing-4) + env(safe-area-inset-top, 0rem))
+      max(var(--spacing-6), env(safe-area-inset-right, 0rem)) var(--spacing-4)
+      max(var(--spacing-8), env(safe-area-inset-left, 0rem));
+  }
+
+  /* Sidebar (hidden below 56rem) */
+
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar__brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    min-height: var(--sidebar-item-height);
+    padding-inline-start: var(--spacing-4);
+  }
+
+  /* Bell and collapse (or menu) button, side by side; the brand name truncates before they shrink. */
+  .sidebar__brand-actions {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .sidebar__collapse .icon {
+    transition: transform var(--duration-fade) var(--ease-out);
+  }
+
+  .sidebar__footer {
+    display: grid;
+    gap: var(--spacing-4);
+    margin-top: auto;
+  }
+
+  /* The name on the left and the sign-out button on the right, its icon ending on the sidebar's inner edge. */
+  .sidebar__user {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+    min-width: 0;
+  }
+
+  .sidebar__user-identity {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--spacing-4);
+    min-width: 0;
+    min-height: var(--sidebar-item-height);
+    padding: var(--spacing-2) var(--spacing-4);
+    color: var(--sidebar-ink);
+    font-size: var(--sidebar-brand-font-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--type-heading-leading);
+  }
+
+  .sidebar__avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border-radius: var(--radius-circle);
+    background: var(--sidebar-active-bg);
+    font-size: var(--text-3xs);
+    font-weight: var(--type-strong-weight);
+    line-height: var(--leading-none);
+  }
+
+  /* A long name fades out at the edge instead of ending in an ellipsis. */
+  .sidebar__user-name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    mask-image: linear-gradient(to right, #000 75%, transparent);
+  }
+
+  /* Icons inside the shell */
+
+  .icon {
+    flex: none;
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  /* Navigation */
+
+  .nav__list {
+    display: grid;
+    gap: var(--spacing-3);
+  }
+
+  .nav__link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    min-height: var(--sidebar-item-height);
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--sidebar-item-radius);
+    color: var(--sidebar-ink-muted);
+    font-size: var(--sidebar-item-font-size);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-none);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    transition:
+      background-color var(--press) var(--ease-out),
+      transform var(--press) var(--ease-out);
+  }
+
+  .nav__link:active {
+    transform: scale(var(--press-scale));
+  }
+
+  .nav__link[aria-current="page"] {
+    background: var(--sidebar-active-bg);
+    color: var(--sidebar-ink);
+    font-weight: var(--weight-medium);
+  }
+
+  :root[data-contrast="more"] .nav__link[aria-current="page"] {
+    box-shadow: inset 0 0 0 var(--border-width) var(--sidebar-line);
+  }
+
+  /* Drawer (below 56rem) */
+
+  .drawer {
+    width: var(--drawer-width);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 auto 0 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition:
+      opacity var(--duration-fade) var(--ease-out),
+      transform var(--duration-sheet) var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateX(calc(var(--enter-distance) * -4));
+    }
+  }
+
+  .drawer::backdrop {
+    background: var(--scrim);
+  }
+
+  .drawer__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    min-height: 100%;
+    padding: calc(var(--sidebar-padding) + env(safe-area-inset-top, 0rem)) var(--sidebar-padding)
+      calc(var(--sidebar-padding) + env(safe-area-inset-bottom, 0rem))
+      max(var(--sidebar-padding), env(safe-area-inset-left, 0rem));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav__link:hover {
+      background: var(--sidebar-active-bg);
+      color: var(--sidebar-ink);
+    }
+
+  }
+
+  /* Page container and header (components/ui/molecules/page-header.tsx) */
+
+  .page {
+    display: grid;
+    align-content: start;
+    gap: var(--page-gap);
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin-inline: auto;
+    padding: var(--page-padding-block) max(var(--page-padding-inline), env(safe-area-inset-right, 0rem))
+      calc(var(--page-padding-block) * 2) max(var(--page-padding-inline), env(safe-area-inset-left, 0rem));
+  }
+
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-6) var(--spacing-8);
+    min-width: 0;
+  }
+
+  .page-header[data-title-hidden] {
+    justify-content: flex-end;
+  }
+
+  .page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+  }
+
+  /* 56rem: sidebar layout. */
+  @media (min-width: 56rem) {
+    :root {
+      --page-padding-inline: var(--spacing-12);
+    }
+
+    /* Compact rows and controls in the desktop sidebar; the drawer keeps touch-sized ones. */
+    .sidebar {
+      --sidebar-item-height: var(--sidebar-item-height-compact);
+      --icon-button-size: var(--spacing-12);
+      --icon-button-glyph-size: var(--spacing-8);
+    }
+
+    .app-frame {
+      grid-template-rows: none;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    }
+
+    :root[data-sidebar="collapsed"] .app-frame {
+      grid-template-columns: var(--sidebar-rail-width) minmax(0, 1fr);
+    }
+
+    .app-topbar,
+    .drawer {
+      display: none;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-6);
+      height: 100svh;
+      padding: var(--sidebar-padding);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .app-main {
+      margin: var(--app-frame-gap) var(--app-frame-gap) var(--app-frame-gap) 0;
+      border-radius: var(--app-panel-radius);
+      padding-bottom: 0;
+    }
+
+    /* Collapsed rail: icons only; labels stay in the accessibility tree. */
+    :root[data-sidebar="collapsed"] {
+      /* A narrow rail of square items, with room above the logo. */
+      .sidebar {
+        padding-block-start: var(--spacing-8);
+      }
+
+      .sidebar__brand {
+        flex-direction: column;
+        gap: var(--spacing-6);
+        padding-inline-start: 0;
+      }
+
+      .sidebar__brand-actions {
+        flex-direction: column;
+      }
+
+      .sidebar .topbar__name,
+      .sidebar .nav__label,
+      .sidebar__user-name {
+        position: absolute;
+        width: var(--hairline);
+        height: var(--hairline);
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .sidebar__collapse .icon {
+        transform: scaleX(-1);
+      }
+
+      .nav__link {
+        justify-content: center;
+        aspect-ratio: 1;
+        min-height: 0;
+        padding: 0;
+      }
+
+      .sidebar__user {
+        flex-direction: column;
+      }
+
+      .sidebar__user-identity {
+        flex: none;
+        justify-content: center;
+        padding-inline: 0;
+      }
+    }
+  }
+
+  /* Reduced motion: keep fades, drop movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .nav__link,
+    .sidebar__collapse .icon {
+      transition-duration: 0ms;
+    }
+
+    .drawer {
+      transition-property: opacity;
+
+      @starting-style {
+        transform: none;
+      }
+    }
+  }
+
+  :root[data-motion="reduce"] {
+    .nav__link,
+    .sidebar__collapse .icon {
+      transition-duration: 0ms;
+    }
+
+    .drawer {
+      transition-property: opacity;
+
+      @starting-style {
+        transform: none;
+      }
+    }
+  }
+}

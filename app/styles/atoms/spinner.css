@@ -1,0 +1,39 @@
+/* Spinner atom (components/ui/atoms/spinner.tsx). Reduced motion swaps rotation for a slow pulse. */
+
+@layer atoms {
+  .spinner {
+    display: inline-block;
+    flex: none;
+    width: var(--spinner-size);
+    height: var(--spinner-size);
+    border: var(--spinner-stroke) solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--spinner-radius);
+    animation: spinner-rotate var(--spinner-duration) var(--ease-loop) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner {
+      animation: spinner-pulse var(--duration-pulse) var(--ease-pulse) infinite alternate;
+    }
+  }
+
+  :root[data-motion="reduce"] .spinner {
+    animation: spinner-pulse var(--duration-pulse) var(--ease-pulse) infinite alternate;
+  }
+
+  @keyframes spinner-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spinner-pulse {
+    from {
+      opacity: var(--opacity-faint);
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

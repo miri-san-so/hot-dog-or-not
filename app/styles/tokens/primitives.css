@@ -1,0 +1,169 @@
+/*
+ * Primitive tokens: raw scales only.
+ *
+ * Nothing here has a meaning ("surface", "danger"); it is a palette and a set of rulers.
+ * Components never read a primitive directly. They read a semantic token (semantic.css) or a
+ * component token (components.css), which in turn points here.
+ *
+ * Breakpoints (custom properties cannot be used inside media queries, so these are documented
+ * here and written as literal rem values in the @media rules that need them):
+ *   --bp-toast   37.5625rem   Sonner's full-width toast cut-off
+ *   --bp-sm      40rem        dialog becomes centred, wider gutter
+ *   --bp-md      56rem        two-column workspace
+ */
+
+@layer tokens {
+  :root {
+    /* Neutral ramp, light (0) to dark (1000). Steps are named by lightness, not by theme. */
+    --neutral-0: #ffffff;
+    --neutral-50: #f6f7f9;
+    --neutral-100: #eef0f3;
+    --neutral-150: #f2f2f2;
+    --neutral-200: #d9d9d9;
+    --neutral-300: #b4bac6;
+    --neutral-400: #a3aab8;
+    --neutral-600: #565d6b;
+    --neutral-650: #4a505c;
+    --neutral-800: #2c3038;
+    --neutral-850: #1c1f25;
+    --neutral-860: #1e1e1e;
+    --neutral-900: #14161b;
+    --neutral-925: #14161a;
+    --neutral-950: #0f1114;
+    --neutral-1000: #000000;
+
+    /* Colour ramps. */
+    --blue-300: #8ab4ff;
+    --blue-400: #6f97f2;
+    --blue-500: #3c6dea;
+    --green-400: #4cc584;
+    --green-600: #1a8f4c;
+    --blue-700: #1d4ed8;
+    --blue-800: #0033cc;
+    --violet-600: #3805f0;
+    --amber-500: #f2b705;
+    --yellow-300: #ffe14d;
+    --red-600: #c2331f;
+    --red-800: #9c1c0c;
+
+    /* White at fixed opacities, for controls and text on the dark sidebar. */
+    --white-alpha-12: rgb(255 255 255 / 0.12);
+    --white-alpha-52: rgb(255 255 255 / 0.52);
+    --white-alpha-75: rgb(255 255 255 / 0.75);
+
+    /* Black at fixed opacities, for scrims and shadows. */
+    --black-alpha-12: rgb(0 0 0 / 0.12);
+    --black-alpha-25: rgb(0 0 0 / 0.25);
+    --black-alpha-50: rgb(0 0 0 / 0.5);
+
+    /* Spacing. The step number is the size in eighths of a rem (--space-8 is 1rem). */
+    --space-0: 0;
+    --space-1: 0.125rem;
+    --space-1-5: 0.1875rem;
+    --space-2: 0.25rem;
+    --space-3: 0.375rem;
+    --space-4: 0.5rem;
+    --space-5: 0.625rem;
+    --space-6: 0.75rem;
+    --space-7: 0.875rem;
+    --space-8: 1rem;
+    --space-10: 1.25rem;
+    --space-12: 1.5rem;
+    --space-14: 1.75rem;
+    --space-16: 2rem;
+    --space-18: 2.25rem;
+    --space-20: 2.5rem;
+    --space-22: 2.75rem;
+    --space-24: 3rem;
+    --space-26: 3.25rem;
+    --space-28: 3.5rem;
+
+    /* Radii. */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-card: 0.625rem;
+    --radius-frame: 1.25rem;
+    --radius-pill: 1rem;
+    --radius-round: 50%;
+
+    /* Border widths. Hairlines stay in px so they never blur at large text sizes. */
+    --border-thin: 1px;
+    --border-thick: 2px;
+    --border-heavy: 3px;
+
+    /* Font families. --font-noto-sans (now DM Sans; the variable name is kept) is set on <html> by next/font in app/layout.tsx. */
+    --font-display: var(--font-noto-sans);
+    --font-interface: var(--font-noto-sans);
+
+    /* Type scale: sizes. */
+    --text-3xs: 0.75rem;
+    --text-2xs: 0.8125rem;
+    --text-xs: 0.875rem;
+    --text-sm: 0.9375rem;
+    --text-md: 1rem;
+    --text-md-plus: 1.0625rem;
+    --text-lg: 1.125rem;
+    --text-lg-plus: 1.25rem;
+    --text-xl: 1.375rem;
+    --text-2xl: 1.5rem;
+    /* Nothing on screen exceeds 2rem. */
+    --text-display-md: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
+    --text-display-lg: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+
+    /* Type scale: line heights. */
+    --leading-none: 1;
+    --leading-display: 1.1;
+    --leading-heading: 1.2;
+    --leading-snug: 1.25;
+    --leading-tight: 1.15;
+    --leading-compact: 1.4;
+    --leading-body: 1.5;
+
+    /* Type scale: weights (Noto Sans is variable, so any value from 100 to 900 renders). */
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --weight-extrabold: 800;
+
+    /* Type scale: tracking. */
+    --tracking-tightest: -0.03em;
+    --tracking-tighter: -0.025em;
+    --tracking-tight: -0.02em;
+    --tracking-snug: -0.01em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.02em;
+    --tracking-caps: 0.05em;
+
+    /* Durations. Transitions stay under 300ms; the longer values are looping animations. */
+    --duration-0: 0ms;
+    --duration-140: 140ms;
+    --duration-160: 160ms;
+    --duration-200: 200ms;
+    --duration-240: 240ms;
+    --duration-260: 260ms;
+    --duration-300: 300ms;
+    --duration-900: 900ms;
+    --duration-1100: 1.1s;
+    --duration-1600: 1.6s;
+
+    /* Easings. */
+    --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-standard: ease;
+    --ease-in-out: ease-in-out;
+    --ease-linear: linear;
+    /* Strong ease-in-out for things that move across the screen. */
+    --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
+    /* Scale factors. */
+    --scale-press: 0.97;
+    --scale-press-small: 0.96;
+
+    /* Z-index. */
+    --z-base: 0;
+    --z-raised: 1;
+    --z-overlay: 100;
+    --z-toast: 1000;
+  }
+}

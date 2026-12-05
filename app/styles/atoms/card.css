@@ -1,0 +1,24 @@
+/* Card atom (components/ui/atoms/card.tsx): the dashboard card surface. */
+
+@layer atoms {
+  .card {
+    min-width: 0;
+    border: var(--border-width) solid var(--card-line);
+    border-radius: var(--card-radius);
+    background: var(--card-bg);
+    color: var(--ink);
+  }
+
+  .card--padded {
+    padding: var(--card-padding);
+  }
+
+  .card--sunken {
+    border-color: transparent;
+    background: var(--card-sunken-bg);
+  }
+
+  :root[data-contrast="more"] .card--sunken {
+    border-color: var(--card-line);
+  }
+}

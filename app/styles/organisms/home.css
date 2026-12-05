@@ -1,0 +1,347 @@
+/*
+ * Home dashboard: upload bar, current check card, daily chart cards and the activity table.
+ * Owned by components/organisms/home/**. Reads component and semantic tokens only.
+ */
+
+@layer organisms {
+  .home {
+    display: grid;
+    gap: var(--spacing-8);
+    min-width: 0;
+  }
+
+  /* Upload bar */
+
+  /* The band itself is <Card sunken>; this only lays out its content and the drop highlight. */
+  .upload-bar {
+    min-width: 0;
+    padding: var(--upload-bar-padding);
+  }
+
+  .upload-bar__text {
+    display: grid;
+    gap: var(--spacing-2);
+    min-width: 0;
+  }
+
+  .upload-bar[data-dragging] {
+    outline: var(--border-width) solid var(--ink);
+    outline-offset: calc(var(--border-width) * -1);
+  }
+
+  .upload-bar__row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-8);
+  }
+
+  .upload-bar__prompt {
+    font-size: var(--upload-bar-prompt-size);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--type-heading-leading);
+    overflow-wrap: break-word;
+  }
+
+  .upload-bar__note {
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+  }
+
+  .upload-bar__notices:empty {
+    display: none;
+  }
+
+  .upload-bar__notice {
+    font-weight: var(--type-strong-weight);
+  }
+
+  @media (min-width: 40rem) {
+    .upload-bar__row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  /* Current check */
+
+  .current-check {
+    display: grid;
+    gap: var(--spacing-8);
+    min-width: 0;
+  }
+
+  .current-check__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4) var(--spacing-8);
+  }
+
+  /* Upload outcome: what is being checked and what was not, by reason. */
+  .pick-summary {
+    display: grid;
+    gap: var(--spacing-6);
+    min-width: 0;
+    padding-bottom: var(--spacing-8);
+    border-bottom: var(--border-width) solid var(--line);
+  }
+
+  .pick-summary[data-state="error"] .pick-summary__line {
+    font-weight: var(--type-strong-weight);
+  }
+
+  .pick-summary__heading {
+    color: var(--type-label-ink);
+    font-size: var(--type-label-size);
+    font-weight: var(--type-label-weight);
+  }
+
+  .pick-summary__groups {
+    display: grid;
+    gap: var(--spacing-4);
+  }
+
+  .pick-summary__list {
+    display: grid;
+    gap: var(--spacing-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pick-summary__group {
+    display: grid;
+    gap: var(--spacing-2);
+    min-width: 0;
+  }
+
+  .pick-summary__reason {
+    font-weight: var(--type-strong-weight);
+  }
+
+  .pick-summary__names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2) var(--spacing-6);
+    min-width: 0;
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+    font-variant-numeric: var(--type-numeric);
+  }
+
+  .pick-summary__name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pick-summary__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+  }
+
+  /* Chart cards */
+
+  .home__charts {
+    display: grid;
+    gap: var(--spacing-12);
+    min-width: 0;
+  }
+
+  @media (min-width: 56rem) {
+    .home__charts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .chart-card {
+    display: grid;
+    align-content: start;
+    gap: var(--spacing-16);
+    min-width: 0;
+  }
+
+  .chart-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-2) var(--spacing-8);
+  }
+
+  .chart-card__total {
+    color: var(--ink-muted);
+    font-variant-numeric: var(--type-numeric);
+  }
+
+  .chart-card__body {
+    display: grid;
+    min-height: calc(var(--chart-height) + var(--spacing-16));
+  }
+
+  .chart-card__empty {
+    align-self: center;
+    justify-self: center;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  /* BarSeries with a label under each bar (Home charts). */
+  .chart-card .bars {
+    container-type: inline-size;
+  }
+
+  .chart-card .heading {
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .chart-card .bars__plot {
+    height: var(--chart-height);
+    gap: 0;
+    border-bottom: var(--border-width) solid var(--chart-baseline);
+  }
+
+  /* Fixed-width day columns, packed from the left, so bars keep one width at any card size. */
+  .chart-card .bars__column,
+  .chart-card .bars__label {
+    flex: 0 1 var(--chart-column-width);
+  }
+
+  .chart-card .bars__labels {
+    gap: 0;
+  }
+
+  .chart-card .bars__bar,
+  .chart-card .bars__column[data-latest] .bars__bar {
+    max-width: var(--chart-bar-width);
+    border-radius: var(--chart-bar-radius) var(--chart-bar-radius) 0 0;
+    background: var(--chart-bar);
+  }
+
+  /* Placeholder column while loading: same width and rounded top as a real bar. */
+  .chart-card .bars__skeleton {
+    max-width: var(--chart-bar-width);
+    border-radius: var(--chart-bar-radius) var(--chart-bar-radius) 0 0;
+  }
+
+  /* Placeholder text keeps the line height of the text it stands in for. */
+  .chart-card__total[data-skeleton] {
+    display: flex;
+    align-items: center;
+    min-block-size: 1lh;
+  }
+
+  /* An invisible character gives the placeholder a text baseline, so the title lines up as it does with real text. */
+  .chart-card__total[data-skeleton]::before {
+    content: "\200b";
+  }
+
+  .bars__labels {
+    display: flex;
+    gap: var(--spacing-2);
+    color: var(--chart-axis-ink);
+    font-size: var(--type-small-size);
+  }
+
+  .bars__label {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @container (max-width: 22rem) {
+    .bars__label[data-thin] {
+      visibility: hidden;
+    }
+  }
+
+  /* Activity */
+
+  .activity {
+    display: grid;
+    gap: var(--spacing-8);
+    min-width: 0;
+  }
+
+  .activity__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4) var(--spacing-8);
+  }
+
+  .activity__export {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--spacing-4);
+  }
+
+  /* The table text starts on the same line as the text inside the cards above. */
+  .activity {
+    --data-table-bleed: 0rem;
+  }
+
+  .activity .data-table__head:first-child,
+  .activity .data-table__cell:first-child {
+    padding-inline-start: var(--card-padding);
+  }
+
+  .activity .data-table__head:last-child,
+  .activity .data-table__cell:last-child {
+    padding-inline-end: var(--card-padding);
+  }
+
+  .activity .data-table [data-numeric] {
+    text-align: start;
+  }
+
+  /* One dot and label per verdict; the count follows its label in a quieter tone. */
+  .activity__results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-1) var(--spacing-8);
+    min-width: 0;
+  }
+
+  .activity__result-count {
+    margin-inline-start: var(--spacing-3);
+    color: var(--ink-muted);
+    font-variant-numeric: var(--type-numeric);
+  }
+
+  .activity time {
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .activity__header {
+    padding-inline: var(--card-padding);
+  }
+
+  /* Sits before the buttons on the same row. */
+  .activity__export-note {
+    order: -1;
+    margin-inline-end: var(--spacing-4);
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+  }
+
+  .chart-card .bars__value,
+  .chart-card__total {
+    font-variant-numeric: var(--type-numeric);
+  }
+
+  .activity__more {
+    display: flex;
+    justify-content: center;
+  }
+}

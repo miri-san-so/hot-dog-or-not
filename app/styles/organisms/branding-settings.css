@@ -1,0 +1,105 @@
+/*
+ * Branding card of the Settings page (components/organisms/branding/branding-settings.tsx).
+ * The card, its title and its label-left, control-right rows come from settings.css; this file
+ * adds the header with the reset button and the logo control. The accent colour control is the
+ * ColorPicker molecule (molecules/color-picker.css).
+ */
+
+@layer organisms {
+  /* Title on the text line; the quiet reset button is set back so its label ends on the edge. */
+  .brand-settings__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4) var(--spacing-8);
+    /* As tall as the title alone, so this card's title sits level with the other cards' titles. */
+    block-size: calc(var(--type-lead-size) * var(--type-heading-leading));
+  }
+
+  .brand-settings__header .button {
+    margin-block: calc(var(--control-height) * -0.5);
+    margin-inline-end: calc(var(--button-padding-inline-small) * -1);
+    color: var(--ink-muted);
+    font-weight: var(--weight-medium);
+  }
+
+  /* Rows: label left, control right when the card is wide; stacked when it is narrow. */
+
+  .brand-settings .field__label {
+    font-weight: var(--weight-medium);
+  }
+
+  @container (min-width: 30rem) {
+    .brand-settings .settings-card__rows > .field {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--settings-control-width));
+      align-items: center;
+      column-gap: var(--spacing-8);
+      row-gap: var(--spacing-2);
+    }
+
+    .brand-settings .settings-card__rows > .field > .field__label {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    /* The control sits beside the label; hints and errors run full width underneath. */
+    .brand-settings .settings-card__rows > .field > :not(.field__label, .field__hint, .field__error) {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .brand-settings .settings-card__rows > .field > .field__hint,
+    .brand-settings .settings-card__rows > .field > .field__error {
+      grid-column: 1 / -1;
+    }
+
+    .brand-logo,
+    .brand-settings .color-picker__trigger {
+      justify-self: end;
+    }
+  }
+
+  /* Logo */
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+
+  .brand-logo__preview {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--control-height);
+    height: var(--control-height);
+    padding: var(--spacing-3);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .brand-logo__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .brand-logo__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+    min-width: 0;
+  }
+
+  .brand-logo__upload {
+    position: relative;
+  }
+
+  .brand-logo__upload:has(input:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+}

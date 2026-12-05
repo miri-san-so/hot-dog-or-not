@@ -1,0 +1,69 @@
+/*
+ * Skeleton atom (components/ui/atoms/skeleton.tsx): a placeholder block with a sweep of light.
+ * The sweep is a pseudo-element moved with transform, so it stays on the compositor. Every
+ * skeleton on a page starts together and shares one duration, so the page shimmers as one.
+ * Reduced motion keeps the blocks and drops the sweep.
+ */
+
+@layer atoms {
+  :root {
+    --skeleton-bg: color-mix(in srgb, var(--ink) 8%, transparent);
+    --skeleton-highlight: color-mix(in srgb, var(--surface) 55%, transparent);
+    --skeleton-radius: var(--radius-control);
+    --skeleton-duration: var(--duration-1600);
+    --skeleton-text-height: 0.75em;
+  }
+
+  .skeleton {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    border-radius: var(--skeleton-radius);
+    background: var(--skeleton-bg);
+    overflow: hidden;
+  }
+
+  /* A text line is shorter than the line box it stands in for, like the letters would be. */
+  .skeleton--text {
+    block-size: var(--skeleton-text-height);
+  }
+
+  .skeleton--block {
+    block-size: 100%;
+  }
+
+  .skeleton--circle {
+    aspect-ratio: 1;
+    border-radius: var(--radius-circle);
+  }
+
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--skeleton-highlight), transparent);
+    transform: translateX(-100%);
+    animation: skeleton-sweep var(--skeleton-duration) var(--ease-pulse) infinite;
+  }
+
+  @keyframes skeleton-sweep {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after {
+      animation: none;
+    }
+  }
+
+  :root[data-motion="reduce"] .skeleton::after {
+    animation: none;
+  }
+
+  :root[data-contrast="more"] .skeleton {
+    outline: var(--border-width) solid var(--line);
+    outline-offset: calc(var(--border-width) * -1);
+  }
+}

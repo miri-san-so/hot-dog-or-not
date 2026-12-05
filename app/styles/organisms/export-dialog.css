@@ -1,0 +1,86 @@
+/*
+ * Export dialog (components/organisms/home/export-dialog.tsx): a native modal dialog where the
+ * person picks the file format and name. The box, backdrop, padding and title come from the shared
+ * rules in dialog.css. Three bands: title, the two fields, and the Cancel and Download buttons.
+ */
+
+@layer organisms {
+  .export-dialog__form {
+    display: grid;
+    gap: var(--spacing-8);
+  }
+
+  .export-dialog__fields {
+    display: grid;
+    gap: var(--spacing-8);
+  }
+
+  /* Labels are quieter than the title: medium weight, not the semibold of a heading. */
+  .export-dialog .field__label {
+    font-weight: var(--type-label-weight);
+  }
+
+  /* The input and the file extension share one border, radius and focus ring. */
+  .export-dialog__name-group {
+    display: flex;
+    min-width: 0;
+    border: var(--border-width) solid var(--input-line);
+    border-radius: var(--input-radius);
+    background: var(--input-bg);
+    overflow: hidden;
+    transition: border-color var(--press) var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .export-dialog__name-group:hover {
+      border-color: var(--input-line-hover);
+    }
+  }
+
+  .export-dialog__name-group:focus-within {
+    outline: var(--focus-ring-width) solid var(--focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .export-dialog__name-group .field__input {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .export-dialog__name-group .field__input:focus-visible {
+    outline: none;
+  }
+
+  .export-dialog__extension {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding-inline: var(--input-padding-inline);
+    border-inline-start: var(--border-width) solid var(--input-line);
+    background: var(--surface-sunken);
+    color: var(--ink-muted);
+    font-size: var(--input-font-size);
+    font-variant-numeric: var(--type-numeric);
+  }
+
+  /* The format options keep their natural width and share the left edge of the name field. */
+  .export-dialog .segmented {
+    justify-self: start;
+  }
+
+  .export-dialog .segmented label {
+    flex: 0 0 auto;
+    padding-inline: var(--spacing-8);
+  }
+
+  .export-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-4);
+  }
+}

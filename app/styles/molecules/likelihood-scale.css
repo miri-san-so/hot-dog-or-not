@@ -1,0 +1,32 @@
+/*
+ * LikelihoodScale molecule (components/ui/molecules/likelihood-scale.tsx): a thin track filled
+ * up to the likelihood, with the two ends named underneath.
+ */
+
+@layer molecules {
+  .scale {
+    display: grid;
+    gap: var(--spacing-3);
+  }
+
+  .scale__track {
+    height: var(--scale-track-height);
+    border-radius: var(--radius-full);
+    background: var(--scale-track);
+    overflow: hidden;
+  }
+
+  .scale__fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: var(--scale-fill);
+  }
+
+  .scale__ends {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-8);
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+  }
+}

@@ -1,0 +1,110 @@
+/*
+ * Date picker molecule (components/ui/molecules/date-picker.tsx): a button that looks like a text
+ * field and a native popover holding the calendar. The trigger also carries .field__input.
+ * The popover is position: fixed; date-picker.tsx sets its top and left and the data-side and
+ * data-align attributes that pick the transform origin.
+ */
+
+@layer molecules {
+  .date-picker__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .date-picker__value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .date-picker__value--empty {
+    color: var(--input-placeholder);
+  }
+
+  .date-picker__icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--ink-muted);
+  }
+
+  .date-picker__popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: max-content;
+    max-width: calc(100vw - var(--spacing-16));
+    padding: var(--calendar-padding);
+    border: var(--border-width) solid var(--calendar-line);
+    border-radius: var(--calendar-radius);
+    background: var(--calendar-bg);
+    color: var(--ink);
+    box-shadow: var(--calendar-elevation);
+    overflow: visible;
+    transform-origin: top left;
+    opacity: 0;
+    transform: scale(0.97);
+    transition:
+      opacity var(--duration-160) var(--ease-out),
+      transform var(--duration-160) var(--ease-out),
+      display var(--duration-160) allow-discrete,
+      overlay var(--duration-160) allow-discrete;
+  }
+
+  .date-picker__popover[data-side="bottom"][data-align="end"] {
+    transform-origin: top right;
+  }
+
+  .date-picker__popover[data-side="top"][data-align="start"] {
+    transform-origin: bottom left;
+  }
+
+  .date-picker__popover[data-side="top"][data-align="end"] {
+    transform-origin: bottom right;
+  }
+
+  .date-picker__popover:popover-open {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @starting-style {
+    .date-picker__popover:popover-open {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+
+  .date-picker__footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--spacing-4);
+    padding-top: var(--spacing-4);
+    border-top: var(--border-width) solid var(--line-subtle);
+  }
+
+  /* Reduced motion keeps the fade only. */
+  @media (prefers-reduced-motion: reduce) {
+    .date-picker__popover,
+    .date-picker__popover:popover-open {
+      transform: none;
+    }
+
+    @starting-style {
+      .date-picker__popover:popover-open {
+        transform: none;
+      }
+    }
+  }
+
+  :root[data-motion="reduce"] .date-picker__popover,
+  :root[data-motion="reduce"] .date-picker__popover:popover-open {
+    transform: none;
+  }
+}

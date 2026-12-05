@@ -1,0 +1,203 @@
+/*
+ * Gallery page (components/organisms/gallery) and the notes shared by the dashboard pages.
+ * Restrained and neutral: hairline borders, small radii, no shadows; colour only in the status dot.
+ * Mobile first: two columns on phones, as many as fit (up to about six) on wide screens.
+ * Tiles have a fixed aspect ratio and skeleton tiles use the same box and line heights, so nothing shifts.
+ */
+
+@layer organisms {
+  /*
+   * Filter bar on one line: the classification on the left, flush with the grid's left edge, and
+   * the date range on the right, ending on the grid's right edge. It wraps on narrow screens.
+   */
+  .gallery__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-6) var(--spacing-8);
+  }
+
+  /* Options keep their natural width and stay on one line. */
+  .gallery__filters .segmented {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .gallery__filters .segmented label {
+    flex: 0 0 auto;
+    padding-inline: var(--spacing-6);
+    white-space: nowrap;
+  }
+
+  .gallery__dates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-4) var(--spacing-8);
+  }
+
+  /* Each date field has its label beside it, not above. */
+  .gallery__dates .field {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+
+  .gallery__dates .field__label {
+    color: var(--ink-muted);
+    font-weight: var(--weight-regular);
+  }
+
+  .gallery__dates .field__input {
+    width: 9.5rem;
+  }
+
+  .gallery__count {
+    margin-top: var(--spacing-8);
+    color: var(--type-label-ink);
+    font-size: var(--type-label-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(9rem, calc(50% - var(--spacing-3))), 1fr));
+    gap: var(--spacing-6);
+    margin-top: var(--spacing-6);
+  }
+
+  .gallery__tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: var(--border-width) solid var(--card-line);
+    border-radius: var(--card-radius);
+    background: var(--card-bg);
+    overflow: hidden;
+  }
+
+  /* A square frame the photo is cropped to, so every tile is the same height. */
+  .gallery__media {
+    position: relative;
+    aspect-ratio: 1;
+    border-bottom: var(--border-width) solid var(--card-line);
+    background: var(--surface-sunken);
+    overflow: hidden;
+  }
+
+  .gallery__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gallery__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gallery__body {
+    display: grid;
+    gap: var(--spacing-1);
+    padding: var(--spacing-5) var(--spacing-6);
+  }
+
+  /* File name and date share the quiet second line; a long name is cut short, the date never is. */
+  .gallery__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    min-width: 0;
+    color: var(--type-label-ink);
+    font-size: var(--type-label-size);
+  }
+
+  .gallery__name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gallery__verdict {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    font-size: var(--type-small-size);
+  }
+
+  .gallery__percent,
+  .gallery__date {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gallery__percent {
+    color: var(--ink-muted);
+  }
+
+  .gallery__date {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  /* Pager under the grid: previous, the page position, next. The grid keeps a gap above it when scrolled to. */
+  .gallery__grid {
+    scroll-margin-top: var(--spacing-12);
+  }
+
+  .gallery__pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-8);
+    margin-top: var(--spacing-12);
+  }
+
+  .gallery__page {
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Loading placeholders: the same lines as a real tile, each at least one line of text tall. */
+  .gallery__skeleton-line {
+    min-block-size: 1lh;
+  }
+
+  .gallery__skeleton-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    flex: 1 1 auto;
+  }
+
+  .gallery__skeleton-group .skeleton--text {
+    flex: none;
+  }
+
+  .gallery__skeleton-group .skeleton--circle {
+    flex: none;
+  }
+
+  /* The count line holds its height while the count is not known yet. */
+  .gallery__count--skeleton {
+    display: flex;
+    align-items: center;
+    min-block-size: 1lh;
+  }
+
+  @media (min-width: 40rem) {
+    .gallery__grid {
+      grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+      gap: var(--spacing-8);
+    }
+  }
+}

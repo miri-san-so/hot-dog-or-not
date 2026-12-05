@@ -1,0 +1,228 @@
+/*
+ * Notification toasts (Sonner, mounted by the toaster in components/organisms).
+ *
+ * UNLAYERED on purpose: Sonner injects an unlayered stylesheet after ours, and unlayered rules
+ * beat anything inside an @layer. Keep this file outside every @layer or Sonner would win.
+ *
+ * Sonner provides stacking, swipe and timing; its look is switched off (unstyled) and drawn
+ * here from the tokens, so light, dark, higher contrast and the text size setting all apply.
+ * These selectors are one step more specific than Sonner's own.
+ * States differ by icon shape and wording, never by colour alone.
+ */
+
+:root {
+  --toast-icon-size: 1.25rem;
+  --toast-icon-offset: 0.0625rem;
+  --toast-padding-end: 3.25rem;
+  --toast-content-basis: 12rem;
+  --toast-close-glyph-size: 1.125rem;
+}
+
+[data-sonner-toaster].toaster {
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.toaster .toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-4) var(--spacing-6);
+  padding: var(--spacing-7) var(--toast-padding-end) var(--spacing-7) var(--spacing-8);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--toast-radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--toast-elevation);
+  font-size: var(--type-body-size);
+  line-height: var(--type-small-leading);
+  transition:
+    transform var(--duration-sheet) var(--ease-out),
+    opacity var(--duration-fade) var(--ease-out);
+}
+
+/* Phones get Sonner's full-width rule; wider screens use the rem based --width from the toaster. */
+@media (min-width: 37.5625rem) {
+  .toaster .toast {
+    width: var(--width);
+  }
+}
+
+.toaster .toast[data-swiping="true"] {
+  transition: none;
+}
+
+.toaster .toast[data-removed="true"][data-front="false"][data-swipe-out="false"][data-expanded="false"] {
+  transition:
+    transform var(--duration-sheet) var(--ease-out),
+    opacity var(--duration-fade) var(--ease-out);
+}
+
+.toaster .toast > * {
+  transition: opacity var(--duration-fade) var(--ease-out);
+}
+
+/* Collapsed toasts behind the front one show only their edge. */
+.toaster .toast[data-expanded="false"][data-front="false"] > * {
+  opacity: 0;
+}
+
+.toaster .toast:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.toaster .toast__icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--toast-icon-size);
+  height: var(--toast-icon-size);
+  margin-top: var(--toast-icon-offset);
+}
+
+.toaster .toast__glyph {
+  width: 100%;
+  height: 100%;
+}
+
+.toaster .toast__spinner {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: toast-spin var(--duration-spin) var(--ease-loop) infinite;
+}
+
+@keyframes toast-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.toaster .toast__content {
+  display: grid;
+  flex: 1 1 var(--toast-content-basis);
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+
+.toaster .toast__title {
+  font-weight: var(--type-strong-weight);
+}
+
+.toaster .toast__description {
+  color: var(--ink-muted);
+  font-size: var(--type-caption-size);
+}
+
+.toaster .toast__action {
+  flex: none;
+  min-height: var(--control-height);
+  max-width: 100%;
+  margin-left: auto;
+  padding: var(--spacing-4) var(--spacing-8);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--type-strong-weight);
+  line-height: var(--type-control-leading);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--press) var(--ease-out);
+}
+
+.toaster .toast__close {
+  position: absolute;
+  top: var(--spacing-2);
+  right: var(--spacing-2);
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--press) var(--ease-out);
+}
+
+.toaster .toast__close-glyph {
+  width: var(--toast-close-glyph-size);
+  height: var(--toast-close-glyph-size);
+}
+
+.toaster .toast__action:active,
+.toaster .toast__close:active {
+  transform: scale(var(--press-scale-small));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toaster .toast__action:hover,
+  .toaster .toast__close:hover {
+    background: var(--surface-sunken);
+  }
+}
+
+/*
+ * Reduced motion: keep fades, drop movement. Applies when the device asks for
+ * it or when "Reduce motion" is switched on in display settings.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Sonner switches every toast transition off with !important here; keep the fade, drop the slide. */
+  .toaster .toast,
+  .toaster .toast > * {
+    transition: opacity var(--duration-fade) var(--ease-out) !important;
+  }
+
+  .toaster .toast__action,
+  .toaster .toast__close {
+    transition-duration: 0ms;
+  }
+
+  .toaster .toast__action:active,
+  .toaster .toast__close:active {
+    transform: none;
+  }
+
+  .toaster .toast__spinner {
+    animation: progress-pulse var(--duration-pulse) var(--ease-pulse) infinite alternate;
+  }
+}
+
+:root[data-motion="reduce"] {
+  /* Toasts fade in place: positions still change, but without sliding or swipe-out movement. */
+  .toaster .toast,
+  .toaster .toast > * {
+    transition: opacity var(--duration-fade) var(--ease-out) !important;
+  }
+
+  .toaster .toast[data-swipe-out="true"] {
+    animation: none;
+  }
+
+  .toaster .toast__action,
+  .toaster .toast__close {
+    transition-duration: 0ms;
+  }
+
+  .toaster .toast__action:active,
+  .toaster .toast__close:active {
+    transform: none;
+  }
+
+  .toaster .toast__spinner {
+    animation: progress-pulse var(--duration-pulse) var(--ease-pulse) infinite alternate;
+  }
+}

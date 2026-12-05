@@ -1,0 +1,220 @@
+/*
+ * Component tokens: the knobs of each atom and molecule.
+ *
+ * Each defaults to a semantic token. Override one here (or on a wrapper element) to change
+ * a single component without touching the semantic layer. Component CSS reads only these and
+ * semantic tokens.
+ */
+
+@layer tokens {
+  :root {
+    /* Button */
+    --button-height: var(--control-height);
+    --button-height-small: var(--control-height);
+    --button-padding-inline: var(--control-padding-inline);
+    --button-padding-inline-small: var(--space-6);
+    --button-radius: var(--radius-control);
+    --button-border-width: var(--border-width);
+    --button-font-weight: var(--type-strong-weight);
+    --button-bg: var(--surface);
+    --button-ink: var(--ink);
+    --button-line: var(--line);
+    --button-bg-hover: var(--surface-sunken);
+    --button-primary-bg: var(--ink);
+    --button-primary-ink: var(--on-ink);
+    --button-primary-line: var(--ink);
+    --button-danger-bg: var(--negative);
+    --button-danger-ink: var(--on-negative);
+    --button-danger-line: var(--negative);
+    --button-quiet-bg: transparent;
+    --button-disabled-line: var(--line);
+    --button-disabled-ink: var(--ink-muted);
+    --button-gap: var(--space-4);
+
+    /* Icon button */
+    --icon-button-size: var(--control-height);
+    --icon-button-glyph-size: var(--text-lg);
+
+    /* Spinner */
+    --spinner-size: var(--text-md-plus);
+    --spinner-stroke: var(--border-thick);
+    --spinner-duration: var(--duration-900);
+    --spinner-radius: var(--radius-round);
+
+    /* Progress bar */
+    --progress-height: var(--space-2);
+    --progress-radius: var(--radius-pill);
+    --progress-track: var(--line);
+    --progress-fill: var(--ink);
+    --progress-duration: var(--duration-1100);
+    --progress-fill-duration: var(--duration-200);
+
+    /* Segmented control */
+    --segmented-gap: var(--space-2);
+    --segmented-padding: var(--space-2);
+    --segmented-radius: var(--radius-md);
+    --segmented-bg: var(--surface-sunken);
+    --segmented-line: transparent;
+    --segmented-option-height: var(--control-height);
+    --segmented-option-ink: var(--ink-muted);
+    --segmented-selected-bg: var(--ink);
+    --segmented-selected-ink: var(--on-ink);
+
+    /* Switch */
+    --switch-row-height: var(--space-22);
+    --switch-width: 2.25rem;
+    --switch-height: var(--space-10);
+    --switch-thumb-size: var(--space-7);
+    --switch-thumb-inset: var(--space-1);
+    --switch-thumb-travel: 1rem;
+    --switch-track: var(--surface-sunken);
+    --switch-track-on: var(--ink);
+    --switch-thumb: var(--ink-muted);
+    --switch-thumb-on: var(--on-ink);
+    --switch-line: var(--line-strong);
+
+    /* Field, text field, text area, select */
+    --field-gap: var(--space-4);
+    --input-height: var(--control-height);
+    --input-padding-inline: var(--space-6);
+    --input-padding-block: var(--space-4);
+    --input-radius: var(--radius-control);
+    --input-bg: var(--surface);
+    --input-ink: var(--ink);
+    --input-line: var(--line);
+    --input-line-hover: var(--line-strong);
+    --input-placeholder: var(--ink-muted);
+    --input-font-size: var(--control-font-size);
+    --field-hint-ink: var(--ink-muted);
+    --field-error-line: var(--negative);
+    --field-error-stripe: var(--space-1-5);
+
+    /* Panel / surface */
+    --panel-bg: var(--surface);
+    --panel-line: var(--line);
+    --panel-radius: var(--radius-panel);
+    --panel-padding: var(--space-12);
+
+    /* Likelihood scale */
+    --scale-track-height: var(--space-3);
+    --scale-track: var(--surface-sunken);
+    --scale-fill: var(--ink);
+    --verdict-photo-size: var(--space-28);
+
+    /* Calendar and date picker */
+    --calendar-day-size: 2.25rem;
+    --calendar-nav-size: 2rem;
+    --calendar-padding: var(--spacing-6);
+    --calendar-bg: var(--surface);
+    --calendar-line: var(--line);
+    --calendar-radius: var(--radius-panel);
+    --calendar-elevation: var(--elevation-toast);
+    --calendar-day-radius: var(--radius-control);
+    --calendar-day-hover-bg: var(--surface-sunken);
+    --calendar-today-bg: var(--surface-sunken);
+    --calendar-selected-bg: var(--ink);
+    --calendar-selected-ink: var(--on-ink);
+
+    /* Stat, empty state, error state, confirm inline */
+    --stat-gap: var(--space-1);
+    --state-gap: var(--space-8);
+    --state-padding: var(--space-12);
+
+    /* Guided tour (components/organisms/tour) */
+    --tour-card-width: 21rem;
+    --tour-spotlight-radius: var(--radius-lg);
+    --tour-card-gap: var(--spacing-6);
+
+    /* Settings dialog */
+    --dialog-width: 28rem;
+    --dialog-width-wide: 44rem;
+    --dialog-radius: var(--radius-panel);
+    --dialog-elevation: var(--elevation-dialog);
+
+    /* Toast */
+    --toast-width: min(25rem, calc(100vw - 3rem));
+    --toast-radius: var(--radius-panel);
+    --toast-elevation: var(--elevation-toast);
+
+    /* Charts: the bar colour is the semantic --chart-bar. */
+    --chart-bar-radius: var(--space-0);
+    --chart-bar-width: 1.875rem;
+    --chart-column-width: 3.5rem;
+    --chart-baseline: var(--line);
+    --chart-height: 10rem;
+    /* Stacked verdict chart (organisms/split-chart.css): hot dog, can't tell, not hot dog. */
+    --chart-positive: var(--status-positive);
+    --chart-negative: var(--status-negative);
+    --chart-neutral: var(--line-strong);
+
+    /* App shell (app/styles/organisms/app-shell.css) */
+    --sidebar-width: 13.75rem;
+    --sidebar-rail-width: 3.5rem;
+    --sidebar-padding: var(--spacing-4);
+    --sidebar-item-height: var(--control-height);
+    --sidebar-item-height-compact: 1.875rem;
+    --sidebar-item-font-size: var(--text-xs);
+    --sidebar-brand-font-size: var(--text-2xs);
+    --sidebar-control-radius: var(--radius-md);
+    --sidebar-control-height: var(--space-16);
+    --sidebar-panel-radius: var(--radius-lg);
+    --sidebar-item-radius: var(--space-2);
+    --app-frame-gap: var(--spacing-4);
+    --app-panel-radius: var(--radius-lg);
+    --app-panel-radius-small: var(--radius-panel);
+    --drawer-width: min(20rem, 86vw);
+
+    /* Page container and header */
+    --page-max-width: 80rem;
+    --page-padding-block: var(--spacing-12);
+    --page-padding-inline: var(--gutter);
+    --page-gap: var(--spacing-12);
+
+    /* Card */
+    --card-bg: var(--surface);
+    --card-sunken-bg: var(--surface-sunken);
+    --card-line: var(--line);
+    --card-radius: var(--radius-md);
+    --card-padding: var(--spacing-8);
+    --card-title-size: var(--type-card-title-size);
+    --card-title-weight: var(--type-card-title-weight);
+    --upload-bar-padding: var(--spacing-12);
+    --photo-tile-size: 7.5rem;
+    --photo-tile-radius: var(--radius-md);
+    --photo-tile-remove-size: var(--space-12);
+    --scan-loop-duration: var(--duration-900);
+    --scan-pass-duration: var(--duration-300);
+    --scan-dot-size: var(--space-2);
+    --upload-bar-prompt-size: var(--text-lg);
+
+    /* Table */
+    --table-header-size: var(--type-small-size);
+    --table-header-weight: var(--weight-medium);
+    --table-header-ink: var(--ink-muted);
+    --table-row-padding-block: var(--spacing-6);
+    --table-cell-padding-inline: var(--spacing-6);
+    --table-line: var(--line-subtle);
+    --table-head-line: var(--line);
+    --table-row-hover-bg: var(--surface-sunken);
+
+    /* Status dot */
+    --status-dot-size: var(--spacing-4);
+
+    /* Icons */
+    --icon-size: 1.125rem;
+  }
+
+  /* 40rem (--bp-sm): roomier cards. */
+  /* Phones zoom the page when a focused field's text is under 16px, so touch fields stay at 16px. */
+  @media (pointer: coarse) {
+    :root {
+      --input-font-size: max(1rem, 16px);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    :root {
+      --card-padding: var(--spacing-12);
+    }
+  }
+}

@@ -1,0 +1,56 @@
+/* Heading and Text atoms (components/ui/atoms/heading.tsx, text.tsx). */
+
+@layer atoms {
+  .heading {
+    font-family: var(--font-heading);
+    font-weight: var(--type-heading-weight);
+    line-height: var(--type-heading-leading);
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  .heading--display {
+    font-size: var(--type-display-size);
+    font-weight: var(--type-display-weight);
+    line-height: var(--type-display-leading);
+    letter-spacing: var(--type-display-tracking);
+  }
+
+  .heading--page {
+    font-size: var(--type-page-title-size);
+    font-weight: var(--type-page-title-weight);
+    line-height: var(--type-page-title-leading);
+    letter-spacing: var(--type-page-title-tracking);
+  }
+
+  .heading--title {
+    font-size: var(--type-title-size);
+    letter-spacing: var(--type-title-tracking);
+    hyphens: auto;
+  }
+
+  .heading--subtitle {
+    font-size: var(--type-subtitle-size);
+    letter-spacing: var(--type-subtitle-tracking);
+    hyphens: auto;
+  }
+
+  .heading--body {
+    font-family: var(--font-body);
+    font-size: var(--type-body-size);
+    font-weight: var(--type-strong-weight);
+  }
+
+  .text--muted {
+    color: var(--ink-muted);
+  }
+
+  .text--small {
+    font-size: var(--type-small-size);
+    line-height: var(--type-small-leading);
+  }
+
+  .text--strong {
+    font-weight: var(--type-strong-weight);
+  }
+}

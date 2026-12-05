@@ -1,0 +1,59 @@
+/*
+ * Batch dialog (components/organisms/home/batch-dialog.tsx): the images of one Activity row and
+ * the verdict of each. The box, backdrop and padding come from dialog.css; the tiles reuse the
+ * photo tile classes of check-panel.css, laid out as a grid that fills the dialog edge to edge.
+ */
+
+@layer organisms {
+  .batch-dialog__content {
+    display: grid;
+    gap: var(--spacing-8);
+  }
+
+  .batch-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-8);
+  }
+
+  .batch-dialog__heading {
+    display: grid;
+    gap: var(--spacing-1);
+    min-width: 0;
+  }
+
+  .batch-dialog__summary {
+    color: var(--ink-muted);
+    font-size: var(--type-small-size);
+    line-height: var(--type-small-leading);
+  }
+
+  /* Four columns on the wide dialog, two on a phone; the tiles grow to fill the row. */
+  .batch-dialog__tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-6);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 39.99rem) {
+    .batch-dialog__tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .batch-dialog__tiles .photo-tile {
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .batch-dialog__percent {
+    margin-inline-start: var(--spacing-2);
+    color: var(--ink-muted);
+  }
+}

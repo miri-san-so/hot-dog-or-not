@@ -1,0 +1,58 @@
+/* SegmentedControl atom (components/ui/atoms/segmented-control.tsx). */
+
+@layer atoms {
+  :root {
+    --segmented-option-radius: calc(var(--segmented-radius) - var(--segmented-padding));
+    --segmented-option-leading: 1.2;
+  }
+
+  /* Options share a row equally and drop onto a new row when longer labels no longer fit. */
+  .segmented {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--segmented-gap);
+    padding: var(--segmented-padding);
+    border: var(--border-width) solid var(--segmented-line);
+    border-radius: var(--segmented-radius);
+    background: var(--segmented-bg);
+  }
+
+  .segmented label {
+    display: grid;
+    flex: 1 1 0;
+    place-items: center;
+    min-height: var(--segmented-option-height);
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--segmented-option-radius);
+    color: var(--segmented-option-ink);
+    line-height: var(--segmented-option-leading);
+    text-align: center;
+    overflow-wrap: break-word;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .segmented input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .segmented label:has(input:checked) {
+    background: var(--segmented-selected-bg);
+    color: var(--segmented-selected-ink);
+    font-weight: var(--type-strong-weight);
+  }
+
+  /* The sunken track is white in higher contrast, so the outline comes back. */
+  :root[data-contrast="more"] {
+    --segmented-line: var(--line-strong);
+  }
+
+  .segmented label:has(input:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
